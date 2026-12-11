@@ -94,3 +94,12 @@ One easing curve, short feedback durations, explicit transition properties. Remo
 - Real GitHub OAuth still requires the owner's client credentials. Private pages were checked through their source and authorized server-rendered access checks; this pass did not claim a real OAuth browser login or alter the authorization boundary.
 
 No sample progress was published. No authentication or data-storage configuration was changed by this design pass.
+
+## Material 3 Expressive pass
+
+A later pass replaced the monochrome glass theme with Material 3 Expressive, implemented in CSS on top of the existing markup:
+
+- **Color:** M3 color roles (`--md-sys-color-*`) built from tonal palettes of Kotoba's green seed `#196c58`, with a warm apricot tertiary for the streak, kanji, and flashcard answers. Light and dark schemes follow the system setting. Legacy names (`--surface`, `--line`, …) and shadcn roles map onto these roles.
+- **Shape:** The M3 corner scale, from 4px up to 48px and full. Cards are tonal containers without outlines. Buttons, chips, nav items, and quiz answers morph their corners on hover, press, and selection. Icon containers and the brand mark use the scalloped "cookie" shape (`public/shapes/`).
+- **Type:** Google Sans Flex (with its roundness axis on headings) for Latin text and numerals, Google Sans for Thai, and Noto Sans JP for study content.
+- **Motion:** Spring curves approximated with `linear()`. Page sections and card grids enter in a stagger; the navigation indicator grows out from the icon; bars and progress grow from their origin. Correct answers pop and their badge spins, wrong answers shake, and the feedback sheet and snackbar rise on springs. Quiz options re-enter on each question, and flashcards turn in 3D, both driven by `src/hooks/use-motion.ts` with the Web Animations API so nothing remounts and focus is kept. Every animation is skipped under `prefers-reduced-motion`.

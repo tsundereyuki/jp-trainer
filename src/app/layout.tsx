@@ -4,10 +4,29 @@ import "./globals.css";
 import PwaClient from "@/components/pwa-client";
 import { ClerkLearnerSession } from "@/components/account-session";
 import { clerkConfigured } from "@/lib/auth-policy";
-import { Inter } from "next/font/google";
+import { Google_Sans, Google_Sans_Flex, Noto_Sans_JP } from "next/font/google";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+// Material 3 Expressive type: Google Sans Flex (with its roundness axis) for Latin and numerals,
+// Google Sans for Thai, and Noto Sans JP for study content.
+const sansFlex = Google_Sans_Flex({
+  subsets: ["latin"],
+  axes: ["ROND", "opsz"],
+  variable: "--font-flex",
+  adjustFontFallback: false,
+});
+const sansThai = Google_Sans({
+  subsets: ["thai", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-thai",
+  adjustFontFallback: false,
+});
+const notoJapanese = Noto_Sans_JP({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-jp",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   title: {
@@ -23,11 +42,19 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#090909",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6faf7" },
+    { media: "(prefers-color-scheme: dark)", color: "#101412" },
+  ],
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   const content = (
-    <html lang="th" className={cn("dark font-sans", inter.variable)}>
+    <html lang="th" className={cn(
+        "font-sans",
+        sansFlex.variable,
+        sansThai.variable,
+        notoJapanese.variable,
+      )}>
       <body>
         <PwaClient />
         {clerkConfigured() ? (
@@ -47,15 +74,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       afterSignOutUrl="/-/learn"
       appearance={{
         variables: {
-          colorPrimary: "#f4f4f5",
-          colorBackground: "#121212",
-          colorForeground: "#f4f4f5",
-          colorMutedForeground: "#a1a1aa",
-          colorInput: "#1c1c1f",
-          colorInputForeground: "#f4f4f5",
-          colorNeutral: "#f4f4f5",
+          colorPrimary: "var(--md-sys-color-primary)",
+          colorPrimaryForeground: "var(--md-sys-color-on-primary)",
+          colorBackground: "var(--md-sys-color-surface-container-low)",
+          colorForeground: "var(--md-sys-color-on-surface)",
+          colorMutedForeground: "var(--md-sys-color-on-surface-variant)",
+          colorInput: "var(--md-sys-color-surface-container-highest)",
+          colorInputForeground: "var(--md-sys-color-on-surface)",
+          colorNeutral: "var(--md-sys-color-on-surface)",
+          colorDanger: "var(--md-sys-color-error)",
           fontFamily: "var(--font-ui)",
-          borderRadius: "12px",
+          borderRadius: "16px",
         },
       }}
     >

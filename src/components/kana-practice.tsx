@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, CheckCircle2, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useStaggerIn } from "@/hooks/use-motion";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { createKanaRound, kanaRows, type KanaMode, type KanaQuestion } from "@/lib/kana";
 
@@ -21,6 +22,7 @@ export default function KanaPractice() {
   const [score, setScore] = useState(0);
   const question = questions[index];
   const finished = questions.length > 0 && index === questions.length;
+  const optionsRef = useStaggerIn<HTMLDivElement>([questions, index]);
 
   function start() {
     if (!selectedRows.length) return;
@@ -108,8 +110,8 @@ export default function KanaPractice() {
             <span>{index + 1} / {questions.length}</span>
           </div>
           <div className="progress-track"><span style={{ transform: `scaleX(${index / questions.length})` }} /></div>
-          <h2 className="kana-prompt" lang="ja">{question.character}</h2>
-          <div className="quiz-options">
+          <h2 key={index} className="kana-prompt" lang="ja">{question.character}</h2>
+          <div className="quiz-options" ref={optionsRef}>
             {question.options.map((option, i) => (
               <button key={option} type="button" disabled={answer !== null}
                 className={answer === null ? "" : option === question.reading ? "correct" : option === answer ? "incorrect" : ""}

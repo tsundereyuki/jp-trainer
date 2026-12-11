@@ -17,6 +17,7 @@ import {
   useLearnerSession,
 } from "@/components/account-session";
 import { useLearnerProgress } from "@/hooks/use-learner-progress";
+import { useFlip, useStaggerIn } from "@/hooks/use-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -319,6 +320,13 @@ export default function Trainer({ section }: { section: string }) {
   const practiceQuestions =
     practiceBook === "jlpt-kanji" ? openJlptKanji : selectedPracticeWords;
   const practiceQuestion = practiceQuestions[practiceIndex];
+  const flashCardRef = useFlip<HTMLButtonElement>(flipped, card?.id);
+  const practiceOptionsRef = useStaggerIn<HTMLDivElement>([
+    practiceIndex,
+    practiceDirection,
+    practiceBook,
+    section,
+  ]);
   const practiceOptions = practiceQuestion
     ? (() => {
         const correctOption =
@@ -1090,6 +1098,7 @@ export default function Trainer({ section }: { section: string }) {
                     </span>
                   </div>
                   <button
+                    ref={flashCardRef}
                     className={`flash-card ${flipped ? "is-flipped" : ""}`}
                     onClick={() => setFlipped(!flipped)}
                     aria-label={flipped ? "พลิกดูคำภาษาญี่ปุ่น" : "พลิกดูคำตอบ"}
@@ -1360,6 +1369,7 @@ export default function Trainer({ section }: { section: string }) {
                     />
                   </div>
                   <h2
+                    key={practiceIndex}
                     className={
                       practiceDirection === "thai-to-japanese" ? "thai-prompt" : ""
                     }
@@ -1378,7 +1388,7 @@ export default function Trainer({ section }: { section: string }) {
                   {practiceDirection === "japanese-to-thai" && !furigana && (
                     <p className="quiz-reading">{practiceQuestion.reading}</p>
                   )}
-                  <div className="quiz-options">
+                  <div className="quiz-options" ref={practiceOptionsRef}>
                     {practiceOptions.map((option, i) => {
                       const correct =
                         option ===
