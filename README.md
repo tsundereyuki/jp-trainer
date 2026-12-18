@@ -5,7 +5,7 @@
 
 เรียนภาษาญี่ปุ่นได้ทุกคน ทั้งแบบผู้เยี่ยมชมและบัญชี **Clerk** ไม่มี owner allowlist อีกต่อไป
 
-Next.js App Router · React · TypeScript · Tailwind CSS 4 · Bun · Material 3 Expressive (`@m3e/web`) · Clerk · Upstash Redis
+Next.js App Router · React · TypeScript · Tailwind CSS 4 · Bun · [SmoothUI](https://smoothui.dev) + [Unlumen UI](https://ui.unlumen.com) · Motion + [Animate UI](https://animate-ui.com) (`@animate-ui/react`) · Clerk · Upstash Redis
 
 ## เริ่มต้นแบบไม่ต้องมีบัญชี
 

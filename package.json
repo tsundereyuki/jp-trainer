@@ -11,13 +11,15 @@
     "test:access": "bun scripts/check-access.ts"
   },
   "dependencies": {
+    "@animate-ui/react": "^2.5.1",
     "@base-ui/react": "^1.9.0",
     "@clerk/nextjs": "^7.9.25",
-    "@m3e/web": "latest",
+    "@floating-ui/react": "^0.27.20",
     "@upstash/redis": "^1.41.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "latest",
+    "motion": "^15",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",
