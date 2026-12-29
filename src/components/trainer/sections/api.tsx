@@ -29,14 +29,11 @@ const publicEndpoints = [
 
 export function CodeBlock({ children, title }: { children: string; title?: string }) {
   return (
-    <div className="overflow-hidden rounded-2xl bg-background ring-1 ring-foreground/10">
-      <div className="flex items-center gap-1.5 border-border border-b px-4 py-2.5">
-        <span className="size-2.5 rounded-full bg-foreground/15" />
-        <span className="size-2.5 rounded-full bg-foreground/15" />
-        <span className="size-2.5 rounded-full bg-foreground/15" />
-        {title && <span className="ml-2 text-muted-foreground text-xs">{title}</span>}
+    <div className="overflow-hidden rounded-md border bg-muted">
+      <div className="flex items-center gap-1.5 border-b px-4 py-2.5">
+        {title && <span className="text-muted-foreground text-xs">{title}</span>}
       </div>
-      <pre className="overflow-x-auto p-4 font-mono text-[13px] text-secondary-foreground leading-relaxed">
+      <pre className="overflow-x-auto p-4 font-mono text-[13px] text-foreground leading-relaxed">
         <code>{children}</code>
       </pre>
     </div>
@@ -45,7 +42,7 @@ export function CodeBlock({ children, title }: { children: string; title?: strin
 
 function Method() {
   return (
-    <span className="rounded-md bg-green/12 px-1.5 py-0.5 font-mono font-semibold text-[11px] text-green-ink">
+    <span className="rounded-sm bg-success/12 px-1.5 py-0.5 font-mono font-semibold text-[11px] text-success">
       GET
     </span>
   );
@@ -59,22 +56,22 @@ export default function ApiSection() {
         eyebrow="ข้อมูลสำหรับนักพัฒนา"
         title="Developer API"
       />
-      <div className="surface brand-glow mb-4 flex items-center gap-4 p-6">
-        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand/15 text-brand-ink">
+      <div className="surface mb-4 flex items-center gap-4 p-5">
+        <span className="grid size-12 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
           <Code2 className="size-6" />
         </span>
         <div>
-          <h2 className="font-semibold text-lg">API คลังบทเรียน</h2>
+          <h2 className="type-card">API คลังบทเรียน</h2>
           <p className="text-muted-foreground text-sm">
             เนื้อหาเริ่มต้นเป็น CC0 · โค้ดแอปเป็น MIT · พร้อมทำงานบน Vercel
           </p>
         </div>
       </div>
 
-      <div className="mb-4 grid gap-3 md:grid-cols-2">
+      <div className="mb-4 grid gap-4 md:grid-cols-2">
         {publicEndpoints.map((e) => (
           <a
-            className="surface group flex flex-col gap-2 p-5 transition-[box-shadow] hover:shadow-[0_0_0_1px_color-mix(in_oklab,var(--brand)_35%,transparent)]"
+            className="surface tint-hover flex min-w-0 flex-col gap-2 p-5"
             href={e.example}
             key={e.path}
             rel="noreferrer"
@@ -85,11 +82,11 @@ export default function ApiSection() {
               <code className="font-mono text-sm">{e.path}</code>
               <ArrowUpRight
                 aria-label={`เปิด ${e.path}`}
-                className="ml-auto size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+                className="ml-auto size-4 text-muted-foreground group-hover:text-foreground"
               />
             </div>
             <p className="text-muted-foreground text-sm">{e.description}</p>
-            <code className="mt-1 truncate rounded-lg bg-foreground/[0.04] px-2.5 py-1.5 font-mono text-secondary-foreground text-xs">
+            <code className="mt-1 truncate rounded-sm bg-muted px-2.5 py-1.5 font-mono text-foreground text-xs">
               {e.example}
             </code>
           </a>
@@ -108,7 +105,7 @@ export default function ApiSection() {
           {["/api/v1/me", "/api/v1/me/progress", "/api/v1/me/statistics", "/api/v1/me/export"].map(
             (path) => (
               <span
-                className="inline-flex items-center gap-2 rounded-xl bg-foreground/[0.04] px-3 py-2 ring-1 ring-foreground/[0.06]"
+                className="inline-flex items-center gap-2 inset-block px-3 py-2"
                 key={path}
               >
                 <Method />

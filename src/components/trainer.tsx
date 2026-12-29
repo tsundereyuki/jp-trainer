@@ -8,7 +8,6 @@ import {
   ArrowUpRight,
   BookOpen,
   ChartNoAxesCombined,
-  ChevronRight,
   Code2,
   GraduationCap,
   Headphones,
@@ -30,7 +29,6 @@ import { localDate, parseProgress, scheduleReview } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 import { toast } from "@/components/smoothui/toast";
 import Kbd from "@/components/smoothui/kbd";
-import { Highlight } from "@/components/animate";
 import { Brand } from "@/components/kotoba/ui";
 import { TrainerContext, type TrainerState } from "@/components/trainer/context";
 import LessonDialog from "@/components/trainer/lesson-dialog";
@@ -337,23 +335,26 @@ export default function Trainer({ section }: { section: string }) {
   if (!loaded)
     return (
       <main
-        className="grid min-h-dvh place-items-center p-6 text-center"
+        className="mx-auto flex min-h-dvh max-w-7xl flex-col gap-6 px-3 pt-3 pb-10 sm:px-6"
         role="status"
       >
-        <div className="flex flex-col items-center gap-3">
-          <span
-            className="animate-pulse font-jp font-semibold text-5xl text-brand"
-            lang="ja"
-          >
-            言葉
-          </span>
-          <h1 className="font-semibold text-lg">กำลังเตรียมพื้นที่เรียน</h1>
-          <p className="text-muted-foreground text-sm">
-            กำลังโหลดความก้าวหน้าของคุณ
-          </p>
-          <Link className="text-brand-ink text-sm hover:underline" href="/">
+        <div className="glass flex h-14 items-center rounded-full px-5">
+          <h1 className="type-card">กำลังเตรียมพื้นที่เรียน</h1>
+        </div>
+        <p className="text-muted-foreground">
+          กำลังโหลดความก้าวหน้าของคุณ{" "}
+          <Link className="text-primary underline-offset-4 hover:underline" href="/">
             ดูคลังเนื้อหาสาธารณะ
           </Link>
+        </p>
+        <div aria-hidden="true" className="flex animate-pulse flex-col gap-4">
+          <div className="h-52 rounded-xl bg-muted" />
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="h-28 rounded-xl bg-muted" />
+            <div className="h-28 rounded-xl bg-muted" />
+            <div className="h-28 rounded-xl bg-muted" />
+          </div>
+          <div className="h-64 rounded-xl bg-muted" />
         </div>
       </main>
     );
@@ -376,13 +377,13 @@ export default function Trainer({ section }: { section: string }) {
     <TrainerContext.Provider value={state}>
       <div className="relative min-h-dvh">
         <a
-          className="-translate-y-20 fixed top-3 left-3 z-[60] rounded-lg bg-brand px-4 py-2 font-medium text-on-brand text-sm focus:translate-y-0"
+          className="-translate-y-20 fixed top-3 left-3 z-[60] rounded-full bg-primary px-4 py-2 font-medium text-primary-foreground focus:translate-y-0"
           href="#main"
         >
           ข้ามไปเนื้อหา
         </a>
 
-        <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] border-border border-r bg-sidebar lg:block">
+        <aside className="glass fixed inset-y-3 left-3 z-30 hidden w-[264px] overflow-hidden rounded-2xl lg:block">
           <Sidebar dueCount={derived.due.length} section={section} />
         </aside>
 
@@ -394,14 +395,14 @@ export default function Trainer({ section }: { section: string }) {
           />
         </MobileDrawer>
 
-        <div className="lg:pl-[264px]">
-          <header className="sticky top-0 z-20 border-border border-b bg-background/75 backdrop-blur-xl">
-            <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-8">
+        <div className="lg:pl-[276px]">
+          <div className="sticky top-3 z-20 mx-3 mt-3">
+            <header className="glass flex h-14 items-center gap-2 rounded-full px-2 sm:pl-5 max-lg:sm:pl-2">
               <button
                 aria-controls="mobile-navigation"
                 aria-expanded={menu}
                 aria-label="เปิดเมนู"
-                className="-ml-2 grid size-10 place-items-center rounded-lg text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground lg:hidden"
+                className="icon-button lg:hidden"
                 onClick={() => setMenu(true)}
                 type="button"
               >
@@ -411,10 +412,9 @@ export default function Trainer({ section }: { section: string }) {
                 aria-label="ตำแหน่งปัจจุบัน"
                 className="flex min-w-0 items-center gap-1.5 text-sm"
               >
-                <span className="hidden text-muted-foreground sm:inline">
-                  การเรียนรู้ของฉัน
+                <span className="hidden whitespace-nowrap text-muted-foreground md:inline">
+                  การเรียนรู้ของฉัน /
                 </span>
-                <ChevronRight className="hidden size-3.5 text-muted-foreground sm:block" />
                 <strong className="truncate font-medium">{titles[section]}</strong>
               </nav>
               <div className="ml-auto flex items-center gap-2">
@@ -429,29 +429,29 @@ export default function Trainer({ section }: { section: string }) {
                   <Search className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3 size-4 text-muted-foreground" />
                   <input
                     aria-label="ค้นหาบทเรียน"
-                    className="h-9 w-56 rounded-lg bg-foreground/[0.05] pr-10 pl-9 text-sm outline-none ring-1 ring-foreground/10 transition-[width,box-shadow] duration-300 ease-out-soft placeholder:text-muted-foreground focus:w-72 focus:ring-2 focus:ring-brand/60"
+                    className="field w-44 rounded-full pr-10 pl-9 lg:w-64"
                     id="lesson-search"
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="ค้นหาบทเรียน"
                     value={query}
                   />
-                  <Kbd className="-translate-y-1/2 absolute top-1/2 right-2 group-focus-within:hidden">
+                  <Kbd className="-translate-y-1/2 absolute top-1/2 right-3 group-focus-within:hidden">
                     /
                   </Kbd>
                 </form>
                 <Link
                   aria-label="ค้นหาบทเรียน"
-                  className="grid size-10 place-items-center rounded-lg text-muted-foreground hover:bg-foreground/[0.06] sm:hidden"
+                  className="icon-button sm:hidden"
                   href="/-/library"
                 >
                   <Search className="size-5" />
                 </Link>
                 <AccountControls compact />
               </div>
-            </div>
-          </header>
+            </header>
+          </div>
 
-          <div className="mx-auto max-w-6xl px-4 sm:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <AnimatePresence initial={false}>
               {offline && (
                 <Notice icon={<WifiOff className="size-4" />} key="offline">
@@ -478,22 +478,21 @@ export default function Trainer({ section }: { section: string }) {
               )}
             </AnimatePresence>
 
-            <main className="py-8 sm:py-10" id="main">
+            <main className="py-6" id="main">
               <motion.div
                 animate={{ opacity: 1, y: 0 }}
                 initial={{ opacity: 0, y: 8 }}
                 key={sectionKey}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               >
                 {content[section]}
               </motion.div>
-              <footer className="mt-16 flex flex-wrap items-center justify-between gap-3 border-border border-t pt-6 text-muted-foreground text-xs">
+              <footer className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t pt-6 text-muted-foreground text-xs">
                 <span>
                   <span className="font-semibold text-foreground">kotoba.</span>{" "}
                   สมุดฝึกภาษาญี่ปุ่น
                 </span>
-                <span className="inline-flex items-center gap-2">
-                  <span className="size-1.5 rounded-full bg-brand" />
+                <span>
                   เรียนได้ทุกคน · โค้ดเปิดเผย
                 </span>
                 <Link className="hover:text-foreground" href="/-/api">
@@ -528,25 +527,19 @@ function Sidebar({
       <Link
         aria-current={selected ? "page" : undefined}
         className={cn(
-          "relative z-10 flex h-10 items-center gap-3 rounded-xl px-3 text-sm transition-colors duration-200",
+          "flex h-10 items-center gap-3 rounded-lg px-3 font-medium transition-colors duration-150 max-lg:h-11",
           selected
-            ? "bg-foreground/[0.07] font-medium text-foreground"
-            : "text-muted-foreground hover:text-foreground",
+            ? "bg-accent text-accent-foreground"
+            : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
         )}
-        data-value={n.path}
         href={`/-/${n.path}`}
         key={n.path}
         onClick={onClose}
       >
-        {selected && (
-          <motion.span
-            className="-translate-y-1/2 absolute top-1/2 left-0 h-5 w-[3px] rounded-r-full bg-brand shadow-[0_0_12px_var(--brand)]"
-            layoutId={onClose ? "nav-active-mobile" : "nav-active"}
-            transition={{ type: "spring", stiffness: 500, damping: 40 }}
-          />
-        )}
         <n.icon
-          className={cn("size-[18px]", selected && "text-brand-ink")}
+          className="size-[18px] shrink-0"
+          fill={selected ? "currentColor" : "none"}
+          fillOpacity={0.25}
           strokeWidth={1.75}
         />
         <span className="flex-1">{n.label}</span>
@@ -556,13 +549,13 @@ function Sidebar({
   };
 
   return (
-    <div className="flex h-full flex-col gap-6 overflow-y-auto px-4 py-5">
-      <div className="flex items-center justify-between px-1">
+    <div className="flex h-full flex-col gap-4 overflow-y-auto p-2.5">
+      <div className="flex items-center justify-between pt-1 pl-1.5">
         <Brand href="/-/learn" label="Kotoba พื้นที่เรียน" />
         {onClose && (
           <button
             aria-label="ปิดแถบเมนู"
-            className="grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-foreground/[0.06]"
+            className="icon-button"
             onClick={onClose}
             type="button"
           >
@@ -572,46 +565,35 @@ function Sidebar({
       </div>
 
       <div>
-        <p className="mb-2 px-3 font-medium text-[11px] text-muted-foreground/80 uppercase tracking-wider">
+        <p className="type-caption mb-1.5 px-3 text-muted-foreground">
           เรียน
         </p>
         <nav aria-label="เมนูหลัก">
-          <Highlight
-            className="rounded-xl bg-foreground/[0.05]"
-            containerClassName="flex flex-col gap-0.5"
-            hover
-            mode="parent"
-          >
+          <div className="flex flex-col gap-0.5">
             {nav.map((n) =>
               item(
                 n,
                 n.path === "flashcards" && dueCount > 0 ? (
-                  <span className="grid h-5 min-w-5 place-items-center rounded-full bg-brand/15 px-1.5 font-medium text-[11px] text-brand-ink">
+                  <span className="grid h-5 min-w-5 place-items-center rounded-sm bg-accent px-1.5 font-medium text-[11px] text-primary">
                     {dueCount}
                   </span>
                 ) : null,
               ),
             )}
-          </Highlight>
+          </div>
         </nav>
       </div>
 
       <div>
-        <p className="mb-2 px-3 font-medium text-[11px] text-muted-foreground/80 uppercase tracking-wider">
+        <p className="type-caption mb-1.5 px-3 text-muted-foreground">
           เพิ่มเติม
         </p>
         <nav aria-label="เพิ่มเติม">
-          <Highlight
-            className="rounded-xl bg-foreground/[0.05]"
-            containerClassName="flex flex-col gap-0.5"
-            hover
-            mode="parent"
-          >
+          <div className="flex flex-col gap-0.5">
             {[
               ...secondaryNav.map((n) => item(n)),
               <Link
-              className="relative z-10 flex h-10 items-center gap-3 rounded-xl px-3 text-muted-foreground text-sm hover:text-foreground"
-              data-value="overview"
+              className="flex h-10 items-center gap-3 rounded-lg px-3 font-medium text-muted-foreground transition-colors duration-150 hover:bg-accent/50 hover:text-foreground max-lg:h-11"
               href="/"
               key="overview"
             >
@@ -620,8 +602,7 @@ function Sidebar({
               <ArrowUpRight className="size-3.5" />
               </Link>,
               <Link
-                className="relative z-10 flex h-10 items-center gap-3 rounded-xl px-3 text-muted-foreground text-sm hover:text-foreground"
-                data-value="about"
+                className="flex h-10 items-center gap-3 rounded-lg px-3 font-medium text-muted-foreground transition-colors duration-150 hover:bg-accent/50 hover:text-foreground max-lg:h-11"
                 href="/about"
                 key="about"
               >
@@ -629,15 +610,15 @@ function Sidebar({
                 <span className="flex-1">เกี่ยวกับ Kotoba</span>
               </Link>,
             ]}
-          </Highlight>
+          </div>
         </nav>
       </div>
 
-      <div className="mt-auto flex flex-col gap-3">
-        <div className="relative overflow-hidden rounded-2xl bg-foreground/[0.04] p-4 ring-1 ring-foreground/[0.06]">
+      <div className="mt-auto flex flex-col gap-2">
+        <div className="relative overflow-hidden rounded-lg border bg-card p-4">
           <span
             aria-hidden="true"
-            className="-right-2 -bottom-6 pointer-events-none absolute font-jp font-bold text-7xl text-foreground/[0.05]"
+            className="-right-2 -bottom-6 pointer-events-none absolute font-jp font-semibold text-6xl text-foreground/5"
             lang="ja"
           >
             毎日
@@ -672,7 +653,7 @@ function MobileDrawer({
           <motion.button
             animate={{ opacity: 1 }}
             aria-label="ปิดเมนู"
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-overlay"
             exit={{ opacity: 0 }}
             initial={{ opacity: 0 }}
             onClick={onClose}
@@ -680,11 +661,11 @@ function MobileDrawer({
           />
           <motion.aside
             animate={{ x: 0 }}
-            className="absolute inset-y-0 left-0 w-[288px] max-w-[85vw] border-border border-r bg-sidebar shadow-2xl"
+            className="absolute inset-y-0 left-0 glass-strong w-[288px] max-w-[85vw] rounded-r-2xl"
             exit={{ x: reduce ? 0 : "-100%" }}
             id="mobile-navigation"
             initial={{ x: reduce ? 0 : "-100%" }}
-            transition={{ type: "spring", stiffness: 420, damping: 40 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             {children}
           </motion.aside>
@@ -713,10 +694,10 @@ function Notice({
     >
       <div
         className={cn(
-          "mt-4 flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm ring-1",
+          "mt-4 flex items-center gap-2.5 rounded-xl border px-4 py-3",
           tone === "warning"
-            ? "bg-warning/10 text-amber-ink ring-warning/25"
-            : "bg-foreground/[0.04] text-secondary-foreground ring-foreground/10",
+            ? "border-warning/40 bg-card text-warning"
+            : "bg-card",
         )}
       >
         {icon}

@@ -74,7 +74,7 @@ export default function StatisticsSection() {
       <PageHeader
         actions={
           <Link
-            className="inline-flex items-center gap-1 text-brand-ink text-sm hover:underline"
+            className="text-link"
             href="/api/v1/stats"
             target="_blank"
           >
@@ -96,14 +96,14 @@ export default function StatisticsSection() {
           description="ไม่มีการเผยแพร่ความก้าวหน้าของคุณต่อสาธารณะ"
           title="ความก้าวหน้าของคุณ"
         />
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {personal.map((s) => (
             <div
-              className="flex flex-col gap-2 rounded-2xl bg-foreground/[0.03] p-4 ring-1 ring-foreground/[0.06]"
+              className="flex flex-col gap-2 inset-block p-4"
               key={s.label}
             >
-              <span className="text-brand-ink [&_svg]:size-4">{s.icon}</span>
-              <Count className="font-semibold text-3xl tracking-tight" value={s.value} />
+              <span className="text-muted-foreground [&_svg]:size-4">{s.icon}</span>
+              <Count className="type-title" value={s.value} />
               <span className="text-muted-foreground text-sm">{s.label}</span>
             </div>
           ))}
@@ -111,13 +111,13 @@ export default function StatisticsSection() {
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
           <div className="min-w-0">
-            <h3 className="mb-3 font-medium text-sm">กิจกรรมตลอดปี</h3>
+            <h3 className="type-card mb-3">กิจกรรมตลอดปี</h3>
             <div className="overflow-x-auto pb-2">
               <ContributionGraph className="min-w-[640px]" data={graphData} showLegend />
             </div>
           </div>
           <div>
-            <h3 className="mb-3 font-medium text-sm">7 วันล่าสุด</h3>
+            <h3 className="type-card mb-3">7 วันล่าสุด</h3>
             <div className="flex h-40 items-end gap-2" role="list">
               {week.map((d, i) => {
                 const isToday = i === 6;
@@ -129,12 +129,12 @@ export default function StatisticsSection() {
                     role="listitem"
                   >
                     <span className="text-muted-foreground text-xs">{d.count}</span>
-                    <div className="relative h-28 w-full overflow-hidden rounded-lg bg-foreground/[0.05]">
+                    <div className="relative h-28 w-full overflow-hidden rounded-sm bg-muted">
                       <motion.span
                         animate={{ scaleY: d.count ? Math.max(0.06, d.count / weekMax) : 0 }}
                         className={cn(
-                          "absolute inset-0 origin-bottom rounded-lg",
-                          isToday ? "bg-brand" : "bg-foreground/25",
+                          "absolute inset-0 origin-bottom rounded-sm",
+                          isToday ? "bg-primary" : "bg-muted-foreground/50",
                         )}
                         initial={{ scaleY: 0 }}
                         transition={{ delay: i * 0.04, type: "spring", stiffness: 200, damping: 24 }}
@@ -159,7 +159,7 @@ export default function StatisticsSection() {
         </div>
       </Panel>
 
-      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatTile icon={<BookOpen />} label="บทเรียนเริ่มต้น" value={lessons.length} />
         <StatTile icon={<TrendingUp />} label="ระดับ N5–N1" value={levels.length} />
         <StatTile icon={<Layers />} label="ประเภทการเรียน" value={4} />
@@ -206,9 +206,9 @@ export function LevelBars({
       {levels.map((l, i) => (
         <div className="grid grid-cols-[2.5rem_1fr_3.5rem] items-center gap-3" key={l}>
           <span className="font-medium text-muted-foreground text-sm">{l}</span>
-          <div aria-hidden="true" className="h-2.5 overflow-hidden rounded-full bg-foreground/[0.06]">
+          <div aria-hidden="true" className="h-2.5 overflow-hidden rounded-full bg-muted">
             <motion.span
-              className="block h-full origin-left rounded-full bg-gradient-to-r from-brand-secondary to-brand-light"
+              className="block h-full origin-left rounded-full bg-primary"
               initial={{ scaleX: 0 }}
               transition={{ delay: i * 0.06, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               viewport={{ once: true }}

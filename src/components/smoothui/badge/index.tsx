@@ -46,18 +46,18 @@ export interface StatusDotProps {
 }
 
 const BADGE_VARIANT: Record<BadgeVariant, string> = {
-  default: "border-transparent bg-primary text-primary-foreground",
+  default: "border-transparent bg-accent text-accent-foreground",
   destructive:
-    "border-transparent bg-destructive text-destructive-fg dark:bg-destructive/80",
+    "border-transparent bg-destructive/12 text-destructive",
   outline: "border-foreground/25 bg-transparent text-foreground",
   secondary: "border-transparent bg-secondary text-secondary-foreground",
-  success: "border-transparent bg-success/15 text-success",
-  warning: "border-transparent bg-warning/15 text-warning",
+  success: "border-transparent bg-success/12 text-success",
+  warning: "border-transparent bg-warning/12 text-warning",
 };
 
 const BADGE_SIZE: Record<BadgeSize, string> = {
-  md: "h-5 gap-1 px-2 text-xs",
-  sm: "h-4 gap-0.5 px-1.5 text-[10px]",
+  md: "min-h-6 gap-1 px-2 text-xs",
+  sm: "h-4 gap-0.5 px-1.5 text-[11px]",
 };
 
 const DOT_SIZE: Record<StatusDotSize, string> = {
@@ -69,7 +69,7 @@ const DOT_SIZE: Record<StatusDotSize, string> = {
 const DOT_COLOR: Record<StatusDotStatus, string> = {
   away: "bg-warning",
   busy: "bg-destructive",
-  offline: "bg-smooth-600",
+  offline: "bg-muted-foreground",
   online: "bg-success",
 };
 
@@ -86,7 +86,7 @@ export default function Badge({
   return (
     <span
       className={cn(
-        "ease inline-flex w-fit shrink-0 items-center justify-center whitespace-nowrap rounded-full border font-medium transition-colors duration-200 [&_svg]:pointer-events-none [&_svg]:size-3",
+        "ease inline-flex w-fit shrink-0 items-center justify-center whitespace-nowrap rounded-sm border font-medium transition-colors duration-200 [&_svg]:pointer-events-none [&_svg]:size-3",
         BADGE_SIZE[size],
         BADGE_VARIANT[variant],
         className

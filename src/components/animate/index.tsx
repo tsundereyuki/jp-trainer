@@ -13,12 +13,8 @@ import { CountingNumber } from "@animate-ui/react/primitives/texts/counting-numb
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export { Highlight, HighlightItem } from "@animate-ui/react/primitives/effects/highlight";
-export { Tilt, TiltContent } from "@animate-ui/react/primitives/effects/tilt";
-export { Fade, Fades } from "@animate-ui/react/primitives/effects/fade";
-export { ShimmeringText } from "@animate-ui/react/primitives/texts/shimmering";
+export { Fade } from "@animate-ui/react/primitives/effects/fade";
 export { Dialog } from "@animate-ui/react/primitives/base-ui/dialog";
-export { Drawer } from "@animate-ui/react/primitives/base-ui/drawer";
 export { ToggleGroup } from "@animate-ui/react/primitives/base-ui/toggle-group";
 export { Toggle } from "@animate-ui/react/primitives/base-ui/toggle";
 
@@ -26,31 +22,28 @@ export { Toggle } from "@animate-ui/react/primitives/base-ui/toggle";
 // animate-ui copies the active tab's painted box onto a sliding indicator,
 // so styling the active tab ([data-active]) is all the indicator needs.
 
-type TabsVariant = "pill" | "underline";
-
 export function TabsRoot(props: ComponentProps<typeof Tabs.Root>) {
   return <Tabs.Root {...props} />;
 }
 
 export function TabsList({
-  variant = "pill",
   className,
   ...props
-}: ComponentProps<typeof Tabs.List> & { variant?: TabsVariant }) {
+}: ComponentProps<typeof Tabs.List>) {
   return (
     <Tabs.List
-      data-variant={variant}
       className={cn(
-        "group/tabs relative flex w-fit items-center",
-        variant === "pill" &&
-          "gap-0.5 rounded-full border border-border bg-foreground/[0.04] p-1",
-        variant === "underline" && "gap-1 border-border border-b",
+        "relative flex w-fit max-w-full flex-wrap items-center gap-0.5 rounded-md border bg-card p-1",
         className,
       )}
       {...props}
     />
   );
 }
+
+/** One segment of a tab list or toggle group. */
+export const segment =
+  "relative z-10 inline-flex h-8 cursor-pointer select-none items-center justify-center whitespace-nowrap rounded-sm px-4 font-medium text-muted-foreground text-sm transition-colors hover:text-foreground max-md:h-11 max-md:px-3";
 
 export function TabsTab({
   className,
@@ -59,9 +52,8 @@ export function TabsTab({
   return (
     <Tabs.Tab
       className={cn(
-        "relative z-10 inline-flex h-8 cursor-pointer select-none items-center justify-center whitespace-nowrap px-3.5 text-muted-foreground text-sm outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
-        "group-data-[variant=pill]/tabs:rounded-full group-data-[variant=pill]/tabs:data-[active]:bg-brand group-data-[variant=pill]/tabs:data-[active]:text-on-brand",
-        "group-data-[variant=underline]/tabs:-mb-px group-data-[variant=underline]/tabs:h-10 group-data-[variant=underline]/tabs:border-transparent group-data-[variant=underline]/tabs:border-b-2 group-data-[variant=underline]/tabs:data-[active]:border-brand group-data-[variant=underline]/tabs:data-[active]:text-foreground",
+        segment,
+        "data-[active]:bg-accent data-[active]:text-accent-foreground",
         className,
       )}
       {...props}
@@ -78,12 +70,12 @@ export function Switch({
   return (
     <SwitchPrimitive.Root
       className={cn(
-        "relative inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full border border-border bg-foreground/10 p-0.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring data-[checked]:border-transparent data-[checked]:bg-brand",
+        "relative inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full bg-muted-foreground/70 p-[3px] transition-colors data-[checked]:bg-primary",
         className,
       )}
       {...props}
     >
-      <SwitchPrimitive.Thumb className="block size-[18px] rounded-full bg-foreground shadow-sm data-[checked]:ml-auto data-[checked]:bg-on-brand" />
+      <SwitchPrimitive.Thumb className="block size-[18px] rounded-full bg-card data-[checked]:ml-auto data-[checked]:bg-primary-foreground" />
     </SwitchPrimitive.Root>
   );
 }
@@ -97,7 +89,7 @@ export function Checkbox({
   return (
     <CheckboxPrimitive.Root
       className={cn(
-        "grid size-5 shrink-0 cursor-pointer place-items-center rounded-[6px] border border-foreground/25 bg-transparent text-on-brand outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring data-[checked]:border-brand data-[checked]:bg-brand",
+        "grid size-5 shrink-0 cursor-pointer place-items-center rounded-sm border border-muted-foreground bg-card text-primary-foreground transition-colors data-[checked]:border-primary data-[checked]:bg-primary",
         className,
       )}
       {...props}
@@ -133,11 +125,11 @@ export function Progress({
     >
       <ProgressPrimitive.Track
         className={cn(
-          "overflow-hidden rounded-full bg-foreground/10",
+          "overflow-hidden rounded-full bg-muted",
           size === "sm" ? "h-1.5" : "h-2.5",
         )}
       >
-        <ProgressPrimitive.Indicator className="h-full rounded-full bg-gradient-to-r from-brand to-brand-light" />
+        <ProgressPrimitive.Indicator className="h-full rounded-full bg-primary" />
       </ProgressPrimitive.Track>
     </ProgressPrimitive.Root>
   );

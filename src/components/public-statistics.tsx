@@ -2,8 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Cloud, Layers, Library, TrendingUp, UserRound } from "lucide-react";
 import { AccountControls } from "./account-session";
 import SmoothButton from "@/components/smoothui/smooth-button";
-import { GlowingBadge } from "@/components/unlumen-ui/glowing-badge";
-import { ShimmeringText } from "@/components/animate";
+import Badge from "@/components/smoothui/badge";
 import {
   Brand,
   Panel,
@@ -35,65 +34,56 @@ export default function PublicStatistics() {
   const maxLevel = Math.max(...Object.values(catalog.byLevel));
 
   return (
-    <div className="relative min-h-dvh overflow-x-clip">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[720px] bg-[radial-gradient(60%_60%_at_70%_0%,color-mix(in_oklab,var(--brand)_16%,transparent),transparent_70%)]"
-      />
-      <div aria-hidden="true" className="grid-fade pointer-events-none absolute inset-x-0 top-0 h-[720px]" />
-
-      <header className="sticky top-0 z-20 border-transparent border-b bg-background/60 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
+    <div className="min-h-dvh pt-3">
+      <div className="sticky top-3 z-20 px-3">
+        <header className="glass mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 rounded-full px-2 sm:px-3">
           <Brand caption="เรียนญี่ปุ่น ทีละนิด ทุกวัน" label="Kotoba หน้าแรก" />
           <div className="flex items-center gap-2">
             <Link
-              className="hidden rounded-lg px-3 py-2 text-muted-foreground text-sm transition-colors hover:bg-foreground/[0.06] hover:text-foreground sm:inline-flex"
+              className="hidden h-10 items-center rounded-full px-3 font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground sm:inline-flex"
               href="/about"
             >
               เกี่ยวกับ
             </Link>
             <AccountControls compact />
-            <SmoothButton asChild color="accent" shape="pill" size="sm" variant="soft">
+            <SmoothButton asChild className="max-sm:hidden" color="accent" variant="soft">
               <Link href="/-/learn">
                 เริ่มเรียน <ArrowRight />
               </Link>
             </SmoothButton>
           </div>
-        </div>
-      </header>
+        </header>
+      </div>
 
-      <main className="relative mx-auto max-w-6xl px-4 sm:px-8" id="main">
-        <section className="grid items-center gap-12 py-16 md:grid-cols-[1.15fr_0.85fr] md:py-24">
+      <main className="mx-auto max-w-7xl px-4 sm:px-6" id="main">
+        <section className="grid items-center gap-8 py-10 md:grid-cols-2 md:py-14">
           <div>
-            <GlowingBadge dot pulse variant="default">
+            <Badge>
               <span lang="ja">ことば</span> · เรียนภาษาญี่ปุ่น
-            </GlowingBadge>
-            <h1 className="mt-6 font-semibold text-5xl leading-[1.1] tracking-tight sm:text-6xl">
+            </Badge>
+            <h1 className="type-title mt-4">
               เรียนญี่ปุ่น
               <br />
-              <span className="bg-gradient-to-r from-brand-lighter via-brand to-brand-secondary bg-clip-text text-transparent">
+              <span className="text-primary">
                 ในจังหวะของคุณ
               </span>
             </h1>
-            <p className="mt-5 max-w-md text-lg text-muted-foreground">
+            <p className="mt-2 max-w-md text-muted-foreground">
               คำศัพท์ ไวยากรณ์ คันจิ และบทสนทนา ทุกคนเรียนได้ทั้งแบบผู้เยี่ยมชมและบัญชีส่วนตัว
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <SmoothButton asChild color="accent" shape="pill" size="lg" variant="candy">
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              <SmoothButton asChild color="accent" variant="solid">
                 <Link href="/-/learn">
                   เริ่มเรียนเลย <ArrowRight />
                 </Link>
               </SmoothButton>
-              <SmoothButton asChild shape="pill" size="lg" variant="ghost">
+              <SmoothButton asChild variant="ghost">
                 <Link href="/-/library">ดูคลังบทเรียน</Link>
               </SmoothButton>
             </div>
-            <ShimmeringText
-              className="mt-6 text-sm"
-              color="var(--muted-foreground)"
-              shimmeringColor="var(--foreground)"
-              text="เรียนได้โดยไม่ต้องสมัคร · ข้อมูลบัญชีเป็นส่วนตัว"
-            />
+            <p className="mt-4 text-muted-foreground">
+              เรียนได้โดยไม่ต้องสมัคร · ข้อมูลบัญชีเป็นส่วนตัว
+            </p>
           </div>
           <HeroWord
             level={word.level}
@@ -104,15 +94,15 @@ export default function PublicStatistics() {
         </section>
 
         <section aria-labelledby="catalog-title">
-          <div className="mb-6">
-            <h2 className="font-semibold text-2xl tracking-tight" id="catalog-title">
+          <div className="mb-4">
+            <h2 className="type-section" id="catalog-title">
               ภาพรวมคลังบทเรียน
             </h2>
             <p className="mt-1 text-muted-foreground">
               ข้อมูลเนื้อหาที่พร้อมให้ทุกคนเรียน · ไม่แสดงความก้าวหน้าส่วนบุคคล
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <StatTile icon={<BookOpen />} label="บทเรียนในคลัง" unit="บท" value={catalog.total} />
             <StatTile icon={<TrendingUp />} label="ระดับ N5–N1" unit="ระดับ" value={levels.length} />
             <StatTile
@@ -160,22 +150,22 @@ export default function PublicStatistics() {
             description={`เนื้อหาต้นฉบับ ${lessons.length} บทเรียน · N5–N1`}
             title="เนื้อหาที่เรียนได้"
           />
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {(Object.keys(categoryNames) as Category[]).map((category) => (
               <Link
-                className="group relative overflow-hidden rounded-2xl bg-foreground/[0.03] p-4 ring-1 ring-foreground/[0.07] transition-colors hover:bg-foreground/[0.06]"
+                className="inset-block relative overflow-hidden p-4 transition-colors hover:bg-accent"
                 href={`/-/library?category=${category}`}
                 key={category}
               >
                 <span
                   aria-hidden="true"
-                  className="-right-1 -bottom-3 absolute font-jp font-bold text-5xl text-foreground/[0.06] transition-transform duration-500 ease-out-soft group-hover:-translate-y-1"
+                  className="-right-1 -bottom-3 absolute font-jp font-semibold text-5xl text-foreground/[0.07]"
                   lang="ja"
                 >
                   {categoryGlyph[category]}
                 </span>
                 <span className="text-muted-foreground text-sm">{categoryNames[category]}</span>
-                <strong className="mt-1 block font-semibold text-2xl">
+                <strong className="type-title mt-1 block">
                   {catalog.byCategory[category]}
                   <small className="ml-1 font-normal text-muted-foreground text-sm">บท</small>
                 </strong>
@@ -188,8 +178,8 @@ export default function PublicStatistics() {
           </SupportNote>
         </Panel>
 
-        <section className="mt-16 flex flex-col items-center gap-2 text-center">
-          <span className="font-jp font-semibold text-4xl tracking-tight sm:text-5xl" lang="ja">
+        <section className="mt-12 flex flex-col items-center gap-2 text-center">
+          <span className="font-jp type-title" lang="ja">
             少しずつ、毎日。
           </span>
           <span className="text-muted-foreground">ทีละนิด ในทุกวัน</span>
@@ -216,18 +206,18 @@ function ModeCard({
 }) {
   return (
     <Link
-      className="group flex gap-4 rounded-2xl bg-foreground/[0.03] p-4 ring-1 ring-foreground/[0.07] transition-colors hover:bg-foreground/[0.06]"
+      className="inset-block flex gap-4 p-4 transition-colors hover:bg-accent"
       href={href}
     >
-      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand/12 text-brand-ink">
+      <span className="grid size-10 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
         {icon}
       </span>
       <span className="flex flex-col">
-        <h3 className="font-semibold">{title}</h3>
+        <h3 className="type-card">{title}</h3>
         <span className="text-muted-foreground text-sm">{text}</span>
-        <span className="mt-2 inline-flex items-center gap-1 text-brand-ink text-sm">
+        <span className="mt-2 inline-flex items-center gap-1 text-primary text-sm">
           {cta}
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          <ArrowRight className="size-4" />
         </span>
       </span>
     </Link>

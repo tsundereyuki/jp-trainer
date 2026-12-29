@@ -16,7 +16,7 @@ export function BrandMark({ className }: { className?: string }) {
     <span
       aria-hidden="true"
       className={cn(
-        "relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-[11px] bg-gradient-to-br from-brand-light to-brand-secondary font-jp font-bold text-[17px] text-on-brand shadow-[inset_0_1px_0_rgb(255_255_255/0.45),0_6px_16px_-6px_var(--brand)]",
+        "grid size-9 shrink-0 place-items-center rounded-md bg-primary font-jp font-semibold text-lg text-primary-foreground",
         className,
       )}
       lang="ja"
@@ -40,15 +40,17 @@ export function Brand({
   return (
     <Link
       aria-label={label}
-      className={cn("group flex items-center gap-3 rounded-xl", className)}
+      className={cn("flex min-h-11 min-w-0 items-center gap-2.5 rounded-md", className)}
       href={href}
     >
-      <BrandMark className="transition-transform duration-300 ease-out-soft group-hover:-rotate-6" />
-      <span className="flex flex-col leading-tight">
-        <span className="font-semibold text-[17px] tracking-tight">
-          kotoba<span className="text-brand">.</span>
+      <BrandMark />
+      <span className="flex min-w-0 flex-col">
+        <span className="type-card">
+          kotoba<span className="text-primary">.</span>
         </span>
-        <span className="text-muted-foreground text-xs">{caption}</span>
+        <span className="type-caption truncate font-normal text-muted-foreground max-sm:hidden">
+          {caption}
+        </span>
       </span>
     </Link>
   );
@@ -62,15 +64,7 @@ export function Eyebrow({
   className?: string;
 }) {
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-2 font-medium text-brand-ink text-xs",
-        className,
-      )}
-    >
-      <span className="size-1.5 rounded-full bg-brand shadow-[0_0_10px_var(--brand)]" />
-      {children}
-    </span>
+    <p className={cn("type-caption text-muted-foreground", className)}>{children}</p>
   );
 }
 
@@ -86,14 +80,14 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0 max-w-2xl">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mt-2 font-semibold text-3xl tracking-tight sm:text-[34px]">
+        <h1 className="type-title mt-1">
           {title}
         </h1>
         {description && (
-          <p className="mt-2 text-muted-foreground">{description}</p>
+          <p className="mt-1 text-muted-foreground">{description}</p>
         )}
       </div>
       {actions}
@@ -105,7 +99,7 @@ export function Panel({
   className,
   ...props
 }: ComponentProps<"section">) {
-  return <section className={cn("surface p-6", className)} {...props} />;
+  return <section className={cn("surface p-5", className)} {...props} />;
 }
 
 export function PanelTitle({
@@ -118,9 +112,9 @@ export function PanelTitle({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-5 flex items-start justify-between gap-4">
+    <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
       <div>
-        <h2 className="font-semibold text-lg tracking-tight">{title}</h2>
+        <h2 className="type-card">{title}</h2>
         {description && (
           <p className="mt-0.5 text-muted-foreground text-sm">{description}</p>
         )}
@@ -142,10 +136,10 @@ export function Chip({
   return (
     <span
       className={cn(
-        "inline-flex h-7 items-center gap-1.5 rounded-full px-3 font-medium text-xs",
+        "type-caption inline-flex min-h-6 items-center gap-1.5 rounded-sm px-2",
         tone === "brand"
-          ? "bg-brand/12 text-brand-ink ring-1 ring-brand/25"
-          : "bg-foreground/[0.06] text-secondary-foreground ring-1 ring-foreground/10",
+          ? "bg-accent text-accent-foreground"
+          : "bg-secondary text-secondary-foreground",
         className,
       )}
     >
@@ -169,9 +163,9 @@ export function LevelTabs({
       onValueChange={(value) => onChange(value as Level)}
       value={level}
     >
-      <TabsList aria-label="ระดับ JLPT" variant="pill">
+      <TabsList aria-label="ระดับ JLPT">
         {levels.map((l) => (
-          <TabsTab className="px-4 font-medium" key={l} value={l}>
+          <TabsTab key={l} value={l}>
             {l}
           </TabsTab>
         ))}
@@ -196,16 +190,16 @@ export function StatTile({
   className?: string;
 }) {
   return (
-    <div className={cn("surface flex flex-col gap-3 p-5", className)}>
+    <div className={cn("surface flex flex-col gap-2 p-5", className)}>
       <div className="flex items-center justify-between text-muted-foreground text-sm">
         <span>{label}</span>
-        {icon && <span className="text-brand-ink [&_svg]:size-4">{icon}</span>}
+        {icon && <span className="[&_svg]:size-4">{icon}</span>}
       </div>
       <div className="flex items-baseline gap-1.5">
         {value === null ? (
-          <span className="font-semibold text-3xl">—</span>
+          <span className="type-title">—</span>
         ) : (
-          <Count className="font-semibold text-3xl tracking-tight" value={value} />
+          <Count className="type-title" value={value} />
         )}
         {unit && <span className="text-muted-foreground text-sm">{unit}</span>}
       </div>
@@ -231,7 +225,7 @@ export function SiteFooter({ className }: { className?: string }) {
   return (
     <footer
       className={cn(
-        "mt-16 flex flex-wrap items-center justify-between gap-3 border-border border-t pt-6 text-muted-foreground text-xs",
+        "mt-12 flex flex-wrap items-center justify-between gap-3 border-t pt-4 text-muted-foreground text-xs",
         className,
       )}
     >

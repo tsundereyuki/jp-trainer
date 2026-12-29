@@ -57,7 +57,7 @@ export default function KanaSection() {
         title="ฝึกฮิรางานะและคาตาคานะ"
       />
 
-      <Panel aria-label="ตั้งค่าการฝึกตัวอักษร" className="mb-6 flex flex-col gap-5 p-5">
+      <Panel aria-label="ตั้งค่าการฝึกตัวอักษร" className="mb-6 flex flex-col gap-5">
         <div className="flex flex-col gap-1.5">
           <span className="text-muted-foreground text-xs">ชุดตัวอักษร</span>
           <DirectionToggle
@@ -97,10 +97,10 @@ export default function KanaSection() {
               return (
                 <label
                   className={cn(
-                    "flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 ring-1 transition-colors",
+                    "flex cursor-pointer items-center gap-3 rounded-md border px-3 py-2 transition-colors",
                     checked
-                      ? "bg-brand/[0.08] ring-brand/30"
-                      : "bg-foreground/[0.03] ring-foreground/[0.06] hover:bg-foreground/[0.05]",
+                      ? "border-primary/40 bg-accent/50"
+                      : "bg-card hover:bg-accent/40",
                   )}
                   key={row.id}
                 >
@@ -142,8 +142,7 @@ export default function KanaSection() {
             color="accent"
             disabled={!selectedRows.length}
             onClick={start}
-            shape="pill"
-            variant="candy"
+            variant="solid"
           >
             {questions.length ? (
               <>
@@ -183,7 +182,7 @@ export default function KanaSection() {
                     คำตอบที่ถูกคือ {question.reading}
                   </strong>
                   <p className="mt-1 text-muted-foreground text-sm">
-                    <span className="font-jp text-secondary-foreground" lang="ja">
+                    <span className="font-jp text-foreground" lang="ja">
                       {question.character}
                     </span>{" "}
                     อ่านว่า {question.reading}

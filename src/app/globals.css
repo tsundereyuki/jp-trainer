@@ -1,11 +1,20 @@
 @import "tailwindcss";
 
-/* Kotoba — redesigned with SmoothUI (smoothui.dev) and Unlumen UI (ui.unlumen.com) components.
-   One dark study surface, one teal brand accent, Japanese text as the visual. */
+/* Kotoba theme. Follows Glass.md: glass frame, solid content, one accent hue.
+   Light and dark follow the device setting. */
 
 @theme inline {
-  --font-sans: var(--font-dm-sans), var(--font-noto-thai), var(--font-noto-jp), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-noto-thai), var(--font-noto-jp), ui-sans-serif, system-ui, sans-serif;
   --font-jp: var(--font-noto-jp), var(--font-noto-thai), sans-serif;
+  /* Body text is mostly Thai: keep at least 1.6 so vowel and tone marks fit. */
+  --text-sm--line-height: 1.65;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -20,270 +29,147 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-sidebar: var(--sidebar);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 14px);
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-:root,
-.dark {
-  color-scheme: dark;
-  --radius: 0.75rem;
-  --background: oklch(0.155 0.008 230);
-  --foreground: oklch(0.95 0.006 220);
-  --card: oklch(0.19 0.009 230);
-  --card-foreground: var(--foreground);
-  --popover: oklch(0.21 0.01 230);
-  --popover-foreground: var(--foreground);
-  /* SmoothUI uses `primary` as a neutral surface (button hover, level-0 cells) */
-  --primary: oklch(0.25 0.01 230);
-  --primary-foreground: var(--foreground);
-  --secondary: oklch(0.24 0.01 230);
-  --secondary-foreground: oklch(0.9 0.006 220);
-  --muted: oklch(0.23 0.01 230);
-  --muted-foreground: oklch(0.72 0.012 225);
-  --accent: oklch(0.25 0.012 230);
-  --accent-foreground: var(--foreground);
-  --destructive: oklch(0.68 0.19 22);
-  --border: oklch(1 0 0 / 0.08);
-  --input: oklch(1 0 0 / 0.12);
-  --ring: oklch(0.84 0.12 182);
-  --sidebar: oklch(0.135 0.008 230);
-  /* brand: Kotoba teal (#55dfcf) */
-  --brand: oklch(0.84 0.12 182);
-  --brand-light: oklch(0.89 0.09 182);
-  --brand-lighter: oklch(0.93 0.06 182);
-  --brand-secondary: oklch(0.76 0.13 184);
-  --on-brand: oklch(0.2 0.03 190);
-  --brand-ink: oklch(0.86 0.11 182);
-}
-
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-    --color-brand: var(--brand, oklch(0.72 0.2 352.53));
-    --color-brand-light: var(--brand-light, oklch(0.78 0.15 352.53));
-    --color-brand-lighter: var(--brand-lighter, oklch(0.85 0.1 352.53));
-    --color-brand-secondary: var(--brand-secondary, oklch(0.66 0.21 354.31));
-    --color-btn-drop: var(--btn-drop, rgb(0 0 0 / 0.4));
-    --color-btn-sheen: var(--btn-sheen, rgb(255 255 255 / 0.2));
-    --color-destructive-edge: var(--destructive-edge, #f61418);
-    --color-destructive-hover: var(--destructive-hover, color-mix(in oklab, var(--color-destructive) 85%, black));
-    --color-destructive-top: var(--destructive-top, #fd4b4e);
-    --color-on-brand: var(--on-brand, #fff);
-    --color-amber: var(--amber);
-    --color-amber-fg: var(--amber-fg);
-    --color-amber-hover: var(--amber-hover);
-    --color-amber-ink: var(--amber-ink);
-    --color-blue: var(--blue);
-    --color-blue-fg: var(--blue-fg);
-    --color-blue-hover: var(--blue-hover);
-    --color-blue-ink: var(--blue-ink);
-    --color-brand-ink: var(--brand-ink);
-    --color-destructive-fg: var(--destructive-fg);
-    --color-destructive-ink: var(--destructive-ink);
-    --color-green: var(--green);
-    --color-green-fg: var(--green-fg);
-    --color-green-hover: var(--green-hover);
-    --color-green-ink: var(--green-ink);
-    --color-info: var(--info);
-    --color-info-foreground: var(--info-foreground);
-    --color-success: var(--success);
-    --color-success-foreground: var(--success-foreground);
-    --color-thumb: var(--thumb);
-    --color-warning: var(--warning);
-    --color-warning-foreground: var(--warning-foreground);
-    --color-smooth-50: var(--smooth-50);
-    --color-smooth-100: var(--smooth-100);
-    --color-smooth-200: var(--smooth-200);
-    --color-smooth-300: var(--smooth-300);
-    --color-smooth-400: var(--smooth-400);
-    --color-smooth-500: var(--smooth-500);
-    --color-smooth-600: var(--smooth-600);
-    --color-smooth-700: var(--smooth-700);
-    --color-smooth-800: var(--smooth-800);
-    --color-smooth-900: var(--smooth-900);
-    --color-smooth-950: var(--smooth-950);
-    --color-smooth-1000: var(--smooth-1000);
-    --color-color-destructive-hover: var(--color-destructive-hover);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-overlay: var(--overlay);
 }
 
 :root {
-    --amber: oklch(0.77 0.16 75);
-    --amber-fg: oklch(0.16 0 0);
-    --amber-hover: oklch(0.71 0.17 70);
-    --amber-ink: oklch(0.5 0.12 75);
-    --blue: oklch(0.56 0.2 256);
-    --blue-fg: #fff;
-    --blue-hover: oklch(0.5 0.2 256);
-    --blue-ink: oklch(0.5 0.2 256);
-    --destructive-fg: #fff;
-    --destructive-ink: oklch(0.5 0.2 27);
-    --green: oklch(0.7 0.17 152);
-    --green-fg: oklch(0.16 0 0);
-    --green-hover: oklch(0.64 0.18 152);
-    --green-ink: oklch(0.5 0.14 152);
-    --info: oklch(0.56 0.2 256);
-    --info-foreground: #fff;
-    --success: oklch(0.7 0.17 152);
-    --success-foreground: oklch(0.16 0 0);
-    --thumb: #fff;
-    --warning: oklch(0.77 0.16 75);
-    --warning-foreground: oklch(0.16 0 0);
-    --smooth-50: oklch(0.985 0 0);
-    --smooth-100: oklch(0.972 0 0);
-    --smooth-200: oklch(0.955 0 0);
-    --smooth-300: oklch(0.91 0 0);
-    --smooth-400: oklch(0.865 0 0);
-    --smooth-500: oklch(0.81 0 0);
-    --smooth-600: oklch(0.74 0 0);
-    --smooth-700: oklch(0.66 0 0);
-    --smooth-800: oklch(0.56 0 0);
-    --smooth-900: oklch(0.47 0 0);
-    --smooth-950: oklch(0.34 0 0);
-    --smooth-1000: oklch(0.16 0 0);
+  color-scheme: light dark;
+  --hue: 180; /* Kotoba teal. Teal holds less chroma in sRGB than Glass.md's
+                 violet, so --primary, --accent-foreground and dark --glow use less. */
+
+  --background: oklch(0.975 0.006 var(--hue));
+  --foreground: oklch(0.21 0.015 var(--hue));
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.48 0.085 var(--hue));
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.945 0.012 var(--hue));
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.945 0.012 var(--hue));
+  --muted-foreground: oklch(0.48 0.02 var(--hue));
+  --accent: oklch(0.93 0.035 var(--hue));
+  --accent-foreground: oklch(0.36 0.062 var(--hue));
+  --border: oklch(0.905 0.01 var(--hue));
+  --input: oklch(0.87 0.012 var(--hue));
+  --ring: var(--primary);
+
+  /* Status only, never decoration. Each reads as text on a card. */
+  --destructive: oklch(0.52 0.19 27);
+  --success: oklch(0.46 0.115 152);
+  --warning: oklch(0.5 0.105 70);
+  --overlay: oklch(0.2 0.02 var(--hue) / 45%);
+
+  --glass: oklch(1 0 0 / 50%);
+  --glass-strong: oklch(1 0 0 / 82%);
+  --glass-line: oklch(1 0 0 / 70%);
+  --glass-shadow: 0 12px 32px -14px oklch(0.2 0.03 var(--hue) / 35%);
+  --glass-blur: blur(18px) saturate(150%);
+  --glow: oklch(0.8 0.11 var(--hue) / 40%);
+  --motif: oklch(0.48 0.085 var(--hue) / 14%);
 }
 
-.dark {
-    --amber: oklch(0.8 0.15 75);
-    --amber-fg: oklch(0.2 0 0);
-    --amber-hover: oklch(0.85 0.14 72);
-    --amber-ink: oklch(0.8 0.15 75);
-    --blue: oklch(0.56 0.2 256);
-    --blue-fg: #fff;
-    --blue-hover: oklch(0.5 0.2 256);
-    --blue-ink: oklch(0.7 0.15 256);
-    --destructive-fg: oklch(0.2 0 0);
-    --destructive-ink: oklch(0.704 0.191 22.216);
-    --green: oklch(0.73 0.16 152);
-    --green-fg: oklch(0.2 0 0);
-    --green-hover: oklch(0.79 0.15 152);
-    --green-ink: oklch(0.73 0.16 152);
-    --info: oklch(0.56 0.2 256);
-    --info-foreground: #fff;
-    --success: oklch(0.73 0.16 152);
-    --success-foreground: oklch(0.2 0 0);
-    --thumb: #fff;
-    --warning: oklch(0.8 0.15 75);
-    --warning-foreground: oklch(0.2 0 0);
-    --smooth-50: oklch(0.16 0 0);
-    --smooth-100: oklch(0.21 0 0);
-    --smooth-200: oklch(0.25 0 0);
-    --smooth-300: oklch(0.3 0 0);
-    --smooth-400: oklch(0.36 0 0);
-    --smooth-500: oklch(0.41 0 0);
-    --smooth-600: oklch(0.47 0 0);
-    --smooth-700: oklch(0.55 0 0);
-    --smooth-800: oklch(0.66 0 0);
-    --smooth-900: oklch(0.74 0 0);
-    --smooth-950: oklch(0.85 0 0);
-    --smooth-1000: oklch(0.96 0 0);
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.17 0.012 var(--hue));
+    --foreground: oklch(0.94 0.006 var(--hue));
+    --card: oklch(0.22 0.014 var(--hue));
+    --popover: oklch(0.24 0.015 var(--hue));
+    --primary: oklch(0.76 0.125 var(--hue));
+    --primary-foreground: oklch(0.18 0.03 var(--hue));
+    --secondary: oklch(0.28 0.016 var(--hue));
+    --muted: oklch(0.28 0.016 var(--hue));
+    --muted-foreground: oklch(0.72 0.015 var(--hue));
+    --accent: oklch(0.32 0.05 var(--hue));
+    --accent-foreground: oklch(0.88 0.07 var(--hue));
+    --border: oklch(0.31 0.015 var(--hue));
+    --input: oklch(0.36 0.018 var(--hue));
+
+    --destructive: oklch(0.74 0.15 22);
+    --success: oklch(0.78 0.15 152);
+    --warning: oklch(0.81 0.13 75);
+    --overlay: oklch(0 0 0 / 60%);
+
+    --glass: oklch(0.27 0.02 var(--hue) / 60%);
+    --glass-strong: oklch(0.23 0.018 var(--hue) / 88%);
+    --glass-line: oklch(1 0 0 / 12%);
+    --glass-shadow: 0 14px 36px -14px oklch(0 0 0 / 60%);
+    --glow: oklch(0.5 0.088 var(--hue) / 30%);
+    --motif: oklch(0.76 0.125 var(--hue) / 9%);
+  }
 }
 
-@utility focus-ring {
-  &:focus-visible {
-    @apply ring-[3px] ring-ring/80;
-    }
+@media (max-width: 767px) {
+  :root {
+    --glass-blur: blur(12px) saturate(140%);
+  }
 }
 
-@utility focus-ring-within {
-  &:has(:focus-visible) {
-    @apply ring-[3px] ring-ring/80;
-    }
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: var(--card);
+    --glass-strong: var(--card);
+    --glass-line: var(--border);
+    --glass-blur: none;
+  }
 }
 
-@utility overlay-surface {
-    --accent: var(--overlay-raised);
-    --accent-foreground: oklch(0.99 0 0);
-    --amber-ink: oklch(0.86 0.14 80);
-    --background: var(--overlay-raised);
-    --blue-ink: oklch(0.8 0.11 256);
-    --border: oklch(1 0 0 / 0.1);
-    --brand-ink: oklch(0.88 0.1 182);
-    --card: var(--overlay-raised);
-    --card-foreground: var(--overlay-fg);
-    --color-accent: var(--accent);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-amber-ink: var(--amber-ink);
-    --color-background: var(--background);
-    --color-blue-ink: var(--blue-ink);
-    --color-border: var(--border);
-    --color-brand-ink: var(--brand-ink);
-    --color-card: var(--card);
-    --color-card-foreground: var(--card-foreground);
-    --color-destructive-fg: var(--destructive-fg);
-    --color-destructive-ink: var(--destructive-ink);
-    --color-foreground: var(--foreground);
-    --color-green-ink: var(--green-ink);
-    --color-input: var(--input);
-    --color-muted: var(--muted);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-popover: var(--popover);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-ring: var(--ring);
-    --color-secondary: var(--secondary);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --destructive: oklch(0.8 0.13 22);
-    --destructive-fg: oklch(0.2 0 0);
-    --destructive-ink: var(--destructive);
-    --foreground: var(--overlay-fg);
-    --green-ink: oklch(0.82 0.15 152);
-    --input: oklch(1 0 0 / 0.16);
-    --muted: var(--overlay-raised);
-    --muted-foreground: oklch(0.82 0 0);
-    --overlay: oklch(0.4 0 0);
-    --overlay-fg: oklch(0.97 0 0);
-    --overlay-raised: oklch(0.47 0 0);
-    --popover: var(--overlay);
-    --popover-foreground: var(--overlay-fg);
-    --ring: oklch(0.82 0 0);
-    --secondary: var(--overlay-raised);
-    --secondary-foreground: oklch(0.92 0 0);
-  @variant dark {
-    --overlay: oklch(0.29 0 0);
-    --overlay-raised: oklch(0.36 0 0);
-    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 0 0 1px oklch(0 0 0 / 0.5), 0 16px 32px -8px oklch(0 0 0 / 0.6);
-    }
-    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 0 0 1px oklch(0 0 0 / 0.18), 0 4px 8px -4px oklch(0 0 0 / 0.2), 0 16px 32px -8px oklch(0 0 0 / 0.32);
-    color-scheme: dark;
-}
-
-@utility state-transition {
-    @apply transition-[background-color,border-color,color,box-shadow] duration-150 ease-out motion-reduce:transition-none;
-}
-
-/* Base */
 @layer base {
   * {
     @apply border-border;
   }
   html {
+    background: var(--background);
     -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 5.5rem;
   }
   body {
-    @apply bg-background font-sans text-foreground antialiased;
-    font-size: 15px;
-    line-height: 1.65;
+    @apply font-sans text-foreground text-sm antialiased;
+    background: transparent;
     font-variant-numeric: tabular-nums;
+  }
+  /* Soft glows behind the page. Glass needs color behind it to be visible. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(50rem 40rem at 10% 0%, var(--glow), transparent 70%),
+      radial-gradient(45rem 40rem at 95% 90%, var(--glow), transparent 70%);
+  }
+  /* Kotoba's motif: genkō yōshi, the squared Japanese writing paper with a
+     narrow furigana gutter beside each column. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--motif);
+    mask-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='32'%3E%3Cpath d='M.5 0V32M32.5 0V32M0 .5H32' fill='none' stroke='%23000'/%3E%3C/svg%3E"),
+      linear-gradient(215deg, #000, transparent 55%);
+    mask-composite: intersect;
   }
   :lang(ja) {
     font-family: var(--font-jp);
   }
   ::selection {
-    background: color-mix(in oklab, var(--brand) 35%, transparent);
+    background: var(--accent);
+    color: var(--accent-foreground);
   }
   :focus-visible {
     outline: 2px solid var(--ring);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
@@ -291,28 +177,127 @@
   }
 }
 
+/* Material */
+@utility glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow);
+}
+
+/* For glass that holds a lot of text: sheets, drawers, filter panels. */
+@utility glass-strong {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow);
+}
+
+/* The solid card every page is built from. */
 @utility surface {
   background: var(--card);
-  border-radius: var(--radius-2xl);
-  box-shadow:
-    inset 0 1px 0 oklch(1 0 0 / 0.04),
-    0 0 0 1px oklch(1 0 0 / 0.06),
-    0 12px 32px -16px oklch(0 0 0 / 0.6);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
 }
 
-@utility brand-glow {
-  background:
-    radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--brand) 22%, transparent) 0%, transparent 55%),
-    radial-gradient(80% 80% at 0% 100%, color-mix(in oklab, oklch(0.7 0.14 260) 14%, transparent) 0%, transparent 60%),
-    var(--card);
+/* Quiet block inside a card. */
+@utility inset-block {
+  background: var(--muted);
+  border-radius: var(--radius-md);
 }
 
-@utility grid-fade {
-  background-image:
-    linear-gradient(to right, oklch(1 0 0 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(1 0 0 / 0.035) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+/* Hover tint for cards and rows that are links or buttons. */
+@utility tint-hover {
+  transition: background-color 150ms, border-color 150ms;
+  &:hover {
+    background: color-mix(in oklab, var(--accent) 45%, var(--card));
+    border-color: var(--input);
+  }
+}
+
+@utility field {
+  height: 2.5rem;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--foreground);
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+  &::placeholder {
+    color: var(--muted-foreground);
+  }
+  @media (max-width: 767px) {
+    height: 2.75rem;
+    font-size: 1rem; /* stops iOS zooming into the field */
+  }
+}
+
+@utility icon-button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  color: var(--muted-foreground);
+  transition: background-color 150ms, color 150ms;
+  &:hover {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  &:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  @media (max-width: 767px) {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+/* A link that stands on its own rather than inside a sentence. */
+@utility text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--primary);
+  font-weight: 500;
+  text-underline-offset: 4px;
+  &:hover {
+    text-decoration-line: underline;
+  }
+  @media (max-width: 767px) {
+    min-height: 2.75rem;
+  }
+}
+
+/* Type scale */
+@utility type-title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  @media (min-width: 768px) {
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+  }
+}
+@utility type-section {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+@utility type-card {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+}
+@utility type-caption {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
 }
 
 /* Clerk: let the hosted card sit on our surfaces */
@@ -334,6 +319,6 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
   }
 }

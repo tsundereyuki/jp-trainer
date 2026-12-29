@@ -29,7 +29,7 @@ function SelectTrigger({
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        "flex h-10 w-full min-w-0 cursor-pointer select-none items-center justify-between gap-2 rounded-xl border border-border bg-foreground/[0.04] px-3.5 text-left text-sm outline-none transition-colors hover:bg-foreground/[0.07] focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 data-[popup-open]:border-brand/50",
+        "field flex w-full min-w-0 cursor-pointer select-none items-center justify-between gap-2 text-left transition-colors hover:bg-accent/40 disabled:cursor-not-allowed disabled:opacity-40 data-[popup-open]:border-primary",
         className,
       )}
       {...props}
@@ -58,7 +58,7 @@ function SelectContent({
       >
         <SelectPrimitive.Popup
           className={cn(
-            "max-h-(--available-height) w-(--anchor-width) min-w-40 origin-(--transform-origin) overflow-y-auto rounded-2xl border border-border bg-popover p-1 text-popover-foreground shadow-2xl shadow-black/40 outline-none",
+            "max-h-(--available-height) w-(--anchor-width) min-w-40 origin-(--transform-origin) overflow-y-auto rounded-lg border bg-popover p-1 text-popover-foreground outline-none",
             className,
           )}
           {...props}
@@ -78,7 +78,7 @@ function SelectItem({
   return (
     <SelectPrimitive.Item
       className={cn(
-        "relative flex min-h-10 w-full cursor-pointer select-none items-center gap-2 rounded-xl py-2 pr-9 pl-3 text-sm outline-none data-[highlighted]:bg-foreground/[0.07] data-[selected]:text-brand-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        "relative flex min-h-10 w-full cursor-pointer select-none items-center gap-2 rounded-md max-md:min-h-11 py-2 pr-9 pl-3 text-sm outline-none data-[highlighted]:bg-muted data-[selected]:bg-accent data-[selected]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
       {...props}

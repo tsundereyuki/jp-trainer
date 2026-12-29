@@ -1,4 +1,4 @@
-const CACHE='kotoba-v5';
+const CACHE='kotoba-v6';
 // Authenticated pages, RSC payloads, and API responses are always network-only.
 const SHELL=['/offline.html','/icon.svg','/icons/icon-192.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
