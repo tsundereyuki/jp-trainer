@@ -55,9 +55,9 @@ export default function FlashcardsSection() {
         eyebrow="ทบทวนแบบเว้นระยะ"
         title="ทบทวนให้จำขึ้นใจ"
       />
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <LevelTabs level={level} onChange={changeLevel} />
-        <label className="flex cursor-pointer items-center gap-2.5 text-sm">
+        <label className="flex min-h-11 cursor-pointer items-center gap-2.5">
           รวมการ์ดที่ยังไม่ถึงกำหนด
           <Switch
             aria-label="รวมการ์ดที่ยังไม่ถึงกำหนด"
@@ -102,7 +102,6 @@ export default function FlashcardsSection() {
 
           <SmoothButton
             onClick={() => speak(top.japanese.replaceAll("〜", ""))}
-            shape="pill"
             size="sm"
             variant="ghost"
           >
@@ -120,7 +119,7 @@ export default function FlashcardsSection() {
                 key="grade"
               >
                 <SmoothButton
-                  className="h-auto flex-col gap-0.5 py-3"
+                  className="h-auto rounded-xl py-2 max-md:h-auto [&>span]:flex-col [&>span]:gap-0"
                   color="destructive"
                   onClick={() => deck.current?.swipeLeft()}
                   variant="soft"
@@ -128,18 +127,18 @@ export default function FlashcardsSection() {
                   <span className="flex items-center gap-2">
                     <ArrowLeft /> ยังจำไม่ได้
                   </span>
-                  <small className="font-normal opacity-75">อีก 10 นาที</small>
+                  <small className="font-normal">อีก 10 นาที</small>
                 </SmoothButton>
                 <SmoothButton
-                  className="h-auto flex-col gap-0.5 py-3"
+                  className="h-auto rounded-xl py-2 max-md:h-auto [&>span]:flex-col [&>span]:gap-0"
                   color="accent"
                   onClick={() => deck.current?.swipeRight()}
-                  variant="candy"
+                  variant="solid"
                 >
                   <span className="flex items-center gap-2">
                     <Check /> จำได้แล้ว
                   </span>
-                  <small className="font-normal opacity-80">
+                  <small className="font-normal">
                     อีก {scheduleReview(progress.reviews[top.id], true).interval} วัน
                   </small>
                 </SmoothButton>
@@ -156,7 +155,6 @@ export default function FlashcardsSection() {
                   className="w-full"
                   color="accent"
                   onClick={() => setFlipped(top.id)}
-                  size="lg"
                   variant="solid"
                 >
                   แสดงคำตอบ <ArrowRight />
@@ -208,10 +206,6 @@ function CardFace({
       className="relative flex h-full w-full select-none flex-col items-center justify-center gap-2 bg-card p-8 text-center"
       onDoubleClick={onFlip}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_0%,color-mix(in_oklab,var(--brand)_16%,transparent),transparent_70%)]"
-      />
       <AnimatePresence initial={false} mode="wait">
         {flipped ? (
           <motion.div
@@ -223,8 +217,8 @@ function CardFace({
             transition={{ duration: 0.25 }}
           >
             <span className="text-muted-foreground text-xs">ความหมาย</span>
-            <span className="font-semibold text-3xl">{l.meaning}</span>
-            <span className="mt-2 font-jp text-secondary-foreground" lang="ja">
+            <span className="type-title">{l.meaning}</span>
+            <span className="mt-2 font-jp text-foreground" lang="ja">
               <ExampleSentence
                 furigana={furigana}
                 reading={l.reading}
@@ -244,11 +238,11 @@ function CardFace({
             transition={{ duration: 0.25 }}
           >
             <span className="text-muted-foreground text-xs">ลองนึกความหมายของคำนี้</span>
-            <span className="font-jp font-semibold text-6xl tracking-tight" lang="ja">
+            <span className="font-jp font-semibold text-6xl" lang="ja">
               <JapaneseWord furigana={furigana} reading={l.reading} text={l.japanese} />
             </span>
             {!furigana && (
-              <span className="font-jp text-brand-ink" lang="ja">
+              <span className="font-jp text-primary" lang="ja">
                 {l.reading}
               </span>
             )}

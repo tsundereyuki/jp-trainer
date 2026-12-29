@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeftRight, Loader2 } from "lucide-react";
-import { Checkbox, Toggle, ToggleGroup } from "@/components/animate";
+import { ArrowLeftRight } from "lucide-react";
+import { Checkbox, segment, Toggle, ToggleGroup } from "@/components/animate";
 import Empty from "@/components/smoothui/empty";
 import SmoothButton from "@/components/smoothui/smooth-button";
 import {
@@ -55,7 +55,7 @@ export function DirectionToggle<T extends string>({
   return (
     <ToggleGroup
       aria-label={label}
-      className="flex w-fit flex-wrap gap-0.5 rounded-full border border-border bg-foreground/[0.04] p-1"
+      className="flex w-fit flex-wrap gap-0.5 rounded-md border bg-card p-1"
       onValueChange={(next) => {
         const v = next[0] as T | undefined;
         if (v) onChange(v);
@@ -64,7 +64,10 @@ export function DirectionToggle<T extends string>({
     >
       {items.map(([v, text]) => (
         <Toggle
-          className="relative z-10 h-8 cursor-pointer rounded-full px-4 text-muted-foreground text-sm outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[pressed]:bg-brand data-[pressed]:text-on-brand"
+          className={cn(
+            segment,
+            "data-[pressed]:bg-accent data-[pressed]:text-accent-foreground",
+          )}
           key={v}
           value={v}
         >
@@ -202,7 +205,7 @@ export default function PracticeSection() {
         title="ฝึกคำศัพท์"
       />
 
-      <Panel aria-label="ตั้งค่าการฝึกคำศัพท์" className="mb-6 flex flex-col gap-5 p-5">
+      <Panel aria-label="ตั้งค่าการฝึกคำศัพท์" className="mb-6 flex flex-col gap-5">
         <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <div className="flex min-w-0 flex-col gap-1.5">
             <label className="text-muted-foreground text-xs" htmlFor="practice-book">
@@ -276,7 +279,7 @@ export default function PracticeSection() {
           <div className="grid max-h-72 gap-3 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-2 lg:grid-cols-3">
             {lessons.map((lesson) => (
               <fieldset
-                className="rounded-xl bg-foreground/[0.03] p-3 ring-1 ring-foreground/[0.06]"
+                className="inset-block p-3"
                 key={lesson}
               >
                 <legend className="float-left mb-2 w-full font-medium text-xs">
@@ -290,7 +293,7 @@ export default function PracticeSection() {
                       return (
                         <label
                           className={cn(
-                            "flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-foreground/[0.05]",
+                            "flex cursor-pointer items-center gap-2.5 rounded-sm px-2 py-1.5 max-md:min-h-11 transition-colors hover:bg-accent",
                             checked ? "text-foreground" : "text-muted-foreground",
                           )}
                           key={unit.id}
@@ -337,14 +340,21 @@ export default function PracticeSection() {
             key="loading"
           >
             <Panel
-              className="mx-auto flex max-w-2xl flex-col items-center gap-3 py-14 text-center"
+              className="mx-auto flex max-w-2xl flex-col gap-2"
               role="status"
             >
-              <Loader2 className="size-6 animate-spin text-brand" />
-              <h2 className="font-semibold">กำลังโหลดคันจิ</h2>
+              <h2 className="type-card">กำลังโหลดคันจิ</h2>
               <p className="text-muted-foreground text-sm">
                 กำลังเตรียมชุดคันจิ JLPT ตามระดับที่เลือก
               </p>
+              <div aria-hidden="true" className="mt-4 flex animate-pulse flex-col gap-6">
+                <div className="mx-auto h-16 w-40 rounded-md bg-muted" />
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  {[0, 1, 2, 3].map((i) => (
+                    <div className="h-14 rounded-md bg-muted" key={i} />
+                  ))}
+                </div>
+              </div>
             </Panel>
           </motion.div>
         ) : questions.length === 0 ? (
@@ -360,6 +370,7 @@ export default function PracticeSection() {
                   เลือกทั้งหมด
                 </SmoothButton>
               }
+              className="surface"
               description="เลือกอย่างน้อยหนึ่ง れんしゅう เพื่อเริ่มฝึกคำศัพท์"
               title="ยังไม่ได้เลือก れんしゅう"
             />
@@ -390,7 +401,7 @@ export default function PracticeSection() {
                   </strong>
                   <p className="mt-1 text-muted-foreground text-sm">
                     คำอ่าน:{" "}
-                    <span className="font-jp text-secondary-foreground" lang="ja">
+                    <span className="font-jp text-foreground" lang="ja">
                       {question.reading}
                     </span>
                     <br />

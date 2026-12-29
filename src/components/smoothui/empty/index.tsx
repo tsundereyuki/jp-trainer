@@ -37,7 +37,7 @@ export default function Empty({
       {icon ? (
         <div
           aria-hidden
-          className="mb-1 flex size-12 items-center justify-center rounded-full bg-foreground/5 text-muted-foreground [&_svg]:size-5"
+          className="mb-1 flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground [&_svg]:size-5"
           data-slot="empty-icon"
         >
           {icon}
@@ -45,7 +45,7 @@ export default function Empty({
       ) : null}
       <div className="flex max-w-sm flex-col gap-1.5">
         <h3
-          className="font-medium text-base text-foreground leading-snug"
+          className="type-card text-foreground"
           data-slot="empty-title"
         >
           {title}

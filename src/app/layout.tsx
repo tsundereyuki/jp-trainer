@@ -1,25 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
-import { DM_Sans, Noto_Sans_JP, Noto_Sans_Thai } from "next/font/google";
+import { Noto_Sans_JP, Noto_Sans_Thai } from "next/font/google";
 import "./globals.css";
 import Toaster from "@/components/smoothui/toast";
 import PwaClient from "@/components/pwa-client";
 import { ClerkLearnerSession } from "@/components/account-session";
 import { clerkConfigured } from "@/lib/auth-policy";
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
+// One family for every language in the app: Noto Sans (Thai + Latin) and its Japanese cut.
 const notoThai = Noto_Sans_Thai({
-  subsets: ["thai"],
-  weight: ["400", "500", "600", "700"],
+  subsets: ["thai", "latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-noto-thai",
   display: "swap",
 });
 const notoJp = Noto_Sans_JP({
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-noto-jp",
   display: "swap",
   preload: false,
@@ -38,13 +33,16 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#101417",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f8f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1211" },
+  ],
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   const content = (
     <html
       lang="th"
-      className={`dark ${dmSans.variable} ${notoThai.variable} ${notoJp.variable}`}
+      className={`${notoThai.variable} ${notoJp.variable}`}
     >
       <body>
         <PwaClient />
@@ -66,16 +64,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       afterSignOutUrl="/-/learn"
       appearance={{
         variables: {
-          colorPrimary: "#55dfcf",
-          colorPrimaryForeground: "#0f2a27",
-          colorBackground: "#171d21",
-          colorForeground: "#eef2f4",
-          colorMutedForeground: "#a5b1b8",
-          colorInput: "#1f262b",
-          colorInputForeground: "#eef2f4",
-          colorNeutral: "#eef2f4",
-          fontFamily: "var(--font-dm-sans), var(--font-noto-thai), sans-serif",
-          borderRadius: "12px",
+          colorPrimary: "var(--primary)",
+          colorPrimaryForeground: "var(--primary-foreground)",
+          colorBackground: "var(--popover)",
+          colorForeground: "var(--foreground)",
+          colorMutedForeground: "var(--muted-foreground)",
+          colorInput: "var(--card)",
+          colorInputForeground: "var(--foreground)",
+          colorNeutral: "var(--foreground)",
+          fontFamily: "var(--font-noto-thai), sans-serif",
+          borderRadius: "10px",
         },
       }}
     >

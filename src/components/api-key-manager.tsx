@@ -3,11 +3,9 @@ import { useEffect, useState } from "react";
 import { Copy, KeyRound, RotateCcw, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const panel = "surface mt-4 p-6";
-const field =
-  "h-10 w-full rounded-lg bg-foreground/[0.05] px-3 text-sm text-foreground outline-none ring-1 ring-foreground/10 placeholder:text-muted-foreground focus:ring-2 focus:ring-brand/60";
-const iconButton =
-  "grid size-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground disabled:pointer-events-none disabled:opacity-35 [&_svg]:size-4";
+const panel = "surface mt-4 p-5";
+const field = "field w-full";
+const iconButton = "icon-button [&_svg]:size-4";
 import { AccountControls, useLearnerSession } from "./account-session";
 import type { ApiKeyMetadata } from "@/lib/api-key-crypto";
 import {
@@ -30,7 +28,7 @@ export default function ApiKeyManager() {
   if (!session.userId)
     return (
       <section className={cn(panel, "flex flex-col items-start gap-3")}>
-        <h2 className="font-semibold text-lg">API keys ของฉัน</h2>
+        <h2 className="type-card">API keys ของฉัน</h2>
         <p className="text-muted-foreground text-sm">
           เข้าสู่ระบบด้วย Clerk
           เพื่อสร้างคีย์สำหรับเรียกข้อมูลบัญชีจากโปรแกรมภายนอก
@@ -136,18 +134,18 @@ function SignedInKeys() {
     <section className={panel}>
       <div className="mb-5 flex items-start justify-between gap-4">
         <div>
-          <h2 className="font-semibold text-lg">API keys ของฉัน</h2>
+          <h2 className="type-card">API keys ของฉัน</h2>
           <p className="mt-0.5 text-muted-foreground text-sm">
             สร้างคีย์ได้สูงสุด 10 คีย์ที่ยังใช้งานอยู่ เก็บเฉพาะ hash
             ฝั่งเซิร์ฟเวอร์
           </p>
         </div>
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand/12 text-brand-ink">
+        <span className="grid size-10 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
           <KeyRound className="size-5" />
         </span>
       </div>
       <form
-        className="grid items-end gap-3 rounded-2xl bg-foreground/[0.03] p-4 ring-1 ring-foreground/[0.06] sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_0.8fr_auto]"
+        className="grid items-end gap-3 inset-block p-4 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_0.8fr_auto]"
         onSubmit={(event) => {
           event.preventDefault();
           void operate("create");
@@ -206,7 +204,7 @@ function SignedInKeys() {
           </Select>
         </div>
         <button
-          className="h-10 rounded-lg bg-brand px-4 font-medium text-on-brand text-sm shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] transition-[transform,opacity] active:scale-[0.97] disabled:opacity-40"
+          className="h-10 rounded-full bg-primary px-4 font-medium text-primary-foreground text-sm transition-colors hover:bg-primary/90 disabled:opacity-40 max-md:h-11"
           type="submit"
           disabled={busy || loading || !name.trim()}
         >
@@ -215,11 +213,11 @@ function SignedInKeys() {
       </form>
       {issued && (
         <div
-          className="mt-4 rounded-2xl bg-brand/8 p-4 ring-1 ring-brand/25"
+          className="mt-4 rounded-md border border-primary/40 p-4"
           role="status"
         >
           <div className="flex items-center justify-between gap-2">
-            <strong className="font-medium text-brand-ink">
+            <strong className="font-medium text-primary">
               {issued.data.version > 1
                 ? "หมุนเวียนคีย์แล้ว คีย์เดิมใช้ไม่ได้ทันที"
                 : "สร้างคีย์แล้ว"}
@@ -261,7 +259,7 @@ function SignedInKeys() {
         </div>
       )}
       {message && (
-        <p className="mt-3 text-secondary-foreground text-sm" role="status">
+        <p className="mt-3 text-foreground text-sm" role="status">
           {message}
         </p>
       )}
@@ -272,7 +270,7 @@ function SignedInKeys() {
       ) : keys.length === 0 ? (
         <p className="mt-4 text-muted-foreground text-sm">ยังไม่มี API key</p>
       ) : (
-        <div className="mt-4 flex flex-col divide-y divide-border overflow-hidden rounded-2xl ring-1 ring-foreground/[0.07]">
+        <div className="mt-4 flex flex-col divide-y divide-border overflow-hidden rounded-md border">
           {keys.map((key) => {
             const active =
               !key.revokedAt && Date.parse(key.expiresAt) > Date.now();
@@ -280,14 +278,14 @@ function SignedInKeys() {
               <article
                 key={key.id}
                 className={cn(
-                  "flex items-center gap-4 bg-foreground/[0.02] px-4 py-3",
+                  "flex items-center gap-4 px-4 py-3",
                   !active && "opacity-60",
                 )}
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <strong className="font-medium">{key.name}</strong>
-                    <code className="rounded-md bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-xs">
+                    <code className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-xs">
                       {key.prefix}
                     </code>
                   </div>
@@ -301,7 +299,7 @@ function SignedInKeys() {
                     </p>
                   )}
                   {!active && (
-                    <span className="mt-1 inline-block rounded-full bg-destructive/12 px-2 py-0.5 text-destructive-ink text-xs">
+                    <span className="mt-1 inline-block rounded-sm bg-destructive/12 px-2 py-0.5 text-destructive text-xs">
                       {key.revokedAt ? "ยกเลิกแล้ว" : "หมดอายุแล้ว"}
                     </span>
                   )}
@@ -316,7 +314,7 @@ function SignedInKeys() {
                     <RotateCcw />
                   </button>
                   <button
-                    className={cn(iconButton, "hover:bg-destructive/12 hover:text-destructive-ink")}
+                    className={cn(iconButton, "hover:bg-destructive/12 hover:text-destructive")}
                     aria-label={`ยกเลิกคีย์ ${key.name}`}
                     disabled={busy || !active}
                     onClick={() => void operate("revoke", key)}
@@ -333,7 +331,7 @@ function SignedInKeys() {
         การหมุนเวียนเปลี่ยนเฉพาะ secret และยกเลิก secret เดิมทันที
         โดยคงสิทธิ์และวันหมดอายุเดิม คีย์ไม่สามารถจัดการคีย์อื่นได้
       </p>
-      <pre className="mt-3 overflow-x-auto rounded-xl bg-background p-4 font-mono text-[13px] text-secondary-foreground ring-1 ring-foreground/10">
+      <pre className="mt-3 overflow-x-auto rounded-md border bg-muted p-4 font-mono text-[13px] text-foreground">
         <code>
           {
             'curl -H "Authorization: Bearer $KOTOBA_API_KEY" https://YOUR_DOMAIN/api/v1/me/export'

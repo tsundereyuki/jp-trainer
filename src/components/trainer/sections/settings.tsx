@@ -52,29 +52,29 @@ export default function SettingsSection() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel className="flex flex-col gap-6">
           <div>
-            <h2 className="font-semibold">ระดับที่กำลังเรียน</h2>
+            <h2 className="type-card">ระดับที่กำลังเรียน</h2>
             <p className="mt-0.5 mb-3 text-muted-foreground text-sm">
               เปลี่ยนระดับได้ทุกเมื่อ ความก้าวหน้าเดิมยังอยู่
             </p>
             <LevelTabs level={level} onChange={changeLevel} />
           </div>
-          <div className="border-border border-t pt-6">
-            <h2 className="font-semibold">เป้าหมายต่อวัน</h2>
+          <div className="border-t pt-6">
+            <h2 className="type-card">เป้าหมายต่อวัน</h2>
             <p className="mt-0.5 mb-3 text-muted-foreground text-sm">
               นับจากการเรียนบทเรียน ทบทวนการ์ด และตอบคำถาม
             </p>
             <div className="flex items-center gap-3">
-              <div className="flex items-center rounded-xl bg-foreground/[0.05] p-1 ring-1 ring-foreground/10">
+              <div className="flex items-center rounded-full border p-1">
                 <button
                   aria-label="ลดเป้าหมาย"
-                  className="grid size-9 place-items-center rounded-lg hover:bg-foreground/[0.08] disabled:opacity-40"
+                  className="icon-button"
                   disabled={progress.goal <= 1}
                   onClick={() => setGoal(progress.goal - 1)}
                   type="button"
                 >
                   <Minus className="size-4" />
                 </button>
-                <label className="relative grid w-16 place-items-center">
+                <label className="relative grid h-10 w-16 place-items-center max-md:h-11">
                   <span className="sr-only">เป้าหมายกิจกรรมต่อวัน</span>
                   <Count className="pointer-events-none font-semibold text-xl" value={progress.goal} />
                   <input
@@ -89,7 +89,7 @@ export default function SettingsSection() {
                 </label>
                 <button
                   aria-label="เพิ่มเป้าหมาย"
-                  className="grid size-9 place-items-center rounded-lg hover:bg-foreground/[0.08] disabled:opacity-40"
+                  className="icon-button"
                   disabled={progress.goal >= 100}
                   onClick={() => setGoal(progress.goal + 1)}
                   type="button"
@@ -100,15 +100,15 @@ export default function SettingsSection() {
               <span className="text-muted-foreground text-sm">กิจกรรม / วัน</span>
             </div>
           </div>
-          <div className="border-border border-t pt-6">
-            <h2 className="font-semibold">ฟุริงานะ</h2>
+          <div className="border-t pt-6">
+            <h2 className="type-card">ฟุริงานะ</h2>
             <p className="mt-1 mb-4 text-muted-foreground text-sm">
               แสดงคำอ่านเหนือคำศัพท์ที่มีคันจิ
             </p>
-            <label className="inline-flex cursor-pointer items-center gap-3 text-sm">
+            <label className="inline-flex min-h-11 cursor-pointer items-center gap-3">
               <Switch checked={furigana} onCheckedChange={setFurigana} />
               แสดงฟุริงานะ
-              <span className="font-jp text-muted-foreground" lang="ja">
+              <span className="font-jp text-2xl" lang="ja">
                 <ruby className="furigana-word">
                   漢字<rt>かんじ</rt>
                 </ruby>
@@ -119,7 +119,7 @@ export default function SettingsSection() {
 
         <Panel className="flex flex-col gap-6">
           <div>
-            <h2 className="font-semibold">เรียนได้ทุกที่</h2>
+            <h2 className="type-card">เรียนได้ทุกที่</h2>
             <p className="mt-0.5 mb-3 text-muted-foreground text-sm">
               ติดตั้ง Kotoba ไว้บนหน้าจอหลักเพื่อเข้าถึงได้สะดวก
               ต้องออนไลน์เพื่อเข้าสู่ระบบและฝึก
@@ -129,8 +129,8 @@ export default function SettingsSection() {
               ติดตั้งแอป
             </SmoothButton>
           </div>
-          <div className="border-border border-t pt-6">
-            <h2 className="font-semibold">เสียงภาษาญี่ปุ่น</h2>
+          <div className="border-t pt-6">
+            <h2 className="type-card">เสียงภาษาญี่ปุ่น</h2>
             <p className="mt-0.5 mb-3 text-muted-foreground text-sm">
               ใช้เสียงสังเคราะห์จากอุปกรณ์ ไม่ต้องใช้ API key
             </p>
@@ -147,7 +147,7 @@ export default function SettingsSection() {
         <Panel className="lg:col-span-2">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-xl">
-              <h2 className="font-semibold text-lg">ข้อมูลของคุณ อยู่กับคุณ</h2>
+              <h2 className="type-card">ข้อมูลของคุณ อยู่กับคุณ</h2>
               <p className="mt-1 text-muted-foreground text-sm">
                 {userId
                   ? "บัญชีของคุณบันทึกความก้าวหน้าเพื่อใช้ข้ามอุปกรณ์และเรียกผ่าน API"
@@ -182,7 +182,7 @@ export default function SettingsSection() {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-col gap-4 rounded-2xl bg-foreground/[0.03] p-4 ring-1 ring-foreground/[0.06] sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="mt-6 flex flex-col gap-4 inset-block p-4 sm:flex-row sm:flex-wrap sm:items-center">
             <span className="flex items-center gap-2.5 text-sm" role="status">
               <StatusDot
                 pulse={syncPhase === "saving"}
@@ -226,7 +226,7 @@ export default function SettingsSection() {
                   </SmoothButton>
                   {syncPhase === "conflict" && (
                     <SmoothButton
-                      color="amber"
+                      color="warning"
                       onClick={loadAccountCopy}
                       size="sm"
                       variant="soft"
@@ -235,7 +235,7 @@ export default function SettingsSection() {
                     </SmoothButton>
                   )}
                   <Link
-                    className="inline-flex items-center gap-1 px-2 text-brand-ink text-sm hover:underline"
+                    className="text-link px-2"
                     href="/-/api"
                   >
                     ดู API ข้อมูลของฉัน <ArrowUpRight className="size-4" />

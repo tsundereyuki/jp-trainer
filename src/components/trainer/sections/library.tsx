@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Bookmark, CheckCircle2, Clock, Search } from "lucide-react";
-import { Switch } from "@/components/animate";
+import { ArrowUpRight, Bookmark, CheckCircle2, Clock, Search, SlidersHorizontal, X } from "lucide-react";
+import { Dialog, Switch } from "@/components/animate";
 import Empty from "@/components/smoothui/empty";
 import SmoothButton from "@/components/smoothui/smooth-button";
 import {
@@ -21,6 +21,7 @@ export default function LibrarySection() {
     useTrainer();
   const [category, setCategory] = useState<Category | "all">("all");
   const [savedOnly, setSavedOnly] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => {
     const c = new URLSearchParams(window.location.search).get("category");
@@ -36,6 +37,36 @@ export default function LibrarySection() {
         .includes(query.toLowerCase()),
   );
 
+  const activeFilters = (category === "all" ? 0 : 1) + (savedOnly ? 1 : 0);
+  const filters = (
+    <>
+      <TabsRoot
+        className="w-fit max-w-full"
+        onValueChange={(v) => setCategory(v as Category | "all")}
+        value={category}
+      >
+        <TabsList aria-label="ประเภทบทเรียน">
+          <TabsTab value="all">ทั้งหมด</TabsTab>
+          {(Object.keys(categoryNames) as Category[]).map((c) => (
+            <TabsTab key={c} value={c}>
+              {categoryNames[c]}
+            </TabsTab>
+          ))}
+        </TabsList>
+      </TabsRoot>
+      <label className="flex min-h-11 cursor-pointer items-center gap-2.5">
+        <Bookmark className="size-4 text-muted-foreground" />
+        เฉพาะที่บันทึกไว้
+        <Switch
+          aria-label="แสดงเฉพาะบทเรียนที่บันทึกไว้"
+          checked={savedOnly}
+          className="max-md:ml-auto"
+          onCheckedChange={setSavedOnly}
+        />
+      </label>
+    </>
+  );
+
   return (
     <>
       <PageHeader
@@ -44,46 +75,52 @@ export default function LibrarySection() {
         title="คลังบทเรียน"
       />
 
-      <div className="surface mb-6 flex flex-col gap-4 p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <LevelTabs level={level} onChange={changeLevel} />
-          <label className="flex cursor-pointer items-center gap-2.5 text-sm">
-            <Bookmark className="size-4 text-muted-foreground" />
-            เฉพาะที่บันทึกไว้
-            <Switch
-              aria-label="แสดงเฉพาะบทเรียนที่บันทึกไว้"
-              checked={savedOnly}
-              onCheckedChange={setSavedOnly}
-            />
-          </label>
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <LevelTabs level={level} onChange={changeLevel} />
+        <div className="relative flex-1 max-md:order-last max-md:basis-full md:ml-auto md:max-w-64">
+          <Search className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3 size-4 text-muted-foreground" />
+          <input
+            aria-label="กรองบทเรียน"
+            className="field w-full pl-9"
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="ญี่ปุ่น คำอ่าน หรือความหมาย"
+            value={query}
+          />
         </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <TabsRoot
-            className="w-fit"
-            onValueChange={(v) => setCategory(v as Category | "all")}
-            value={category}
-          >
-            <TabsList aria-label="ประเภทบทเรียน" variant="underline">
-              <TabsTab value="all">ทั้งหมด</TabsTab>
-              {(Object.keys(categoryNames) as Category[]).map((c) => (
-                <TabsTab key={c} value={c}>
-                  {categoryNames[c]}
-                </TabsTab>
-              ))}
-            </TabsList>
-          </TabsRoot>
-          <div className="relative ml-auto w-full sm:w-64">
-            <Search className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3 size-4 text-muted-foreground" />
-            <input
-              aria-label="กรองบทเรียน"
-              className="h-9 w-full rounded-lg bg-foreground/[0.05] pr-3 pl-9 text-sm outline-none ring-1 ring-foreground/10 placeholder:text-muted-foreground focus:ring-2 focus:ring-brand/60"
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="ญี่ปุ่น คำอ่าน หรือความหมาย"
-              value={query}
-            />
-          </div>
-        </div>
+        <SmoothButton
+          aria-label="ตัวกรอง"
+          className="px-3.5 md:hidden max-md:ml-auto"
+          onClick={() => setFiltersOpen(true)}
+          variant="outline"
+        >
+          <SlidersHorizontal />
+          {activeFilters > 0 && activeFilters}
+        </SmoothButton>
       </div>
+      <div className="mb-4 hidden flex-wrap items-center justify-between gap-3 md:flex">
+        {filters}
+      </div>
+
+      <Dialog.Root onOpenChange={setFiltersOpen} open={filtersOpen}>
+        <Dialog.Portal>
+          <Dialog.Backdrop className="fixed inset-0 z-50 bg-overlay" />
+          <Dialog.Viewport className="fixed inset-0 z-50 flex items-end">
+            <Dialog.Popup
+              className="glass-strong flex max-h-[85dvh] w-full flex-col gap-3 overflow-y-auto rounded-t-2xl p-5"
+              from="bottom"
+              transition={{ duration: 0.3, ease: "easeOut" }}
+            >
+              <div className="flex items-center justify-between">
+                <Dialog.Title className="type-section">ตัวกรอง</Dialog.Title>
+                <Dialog.Close aria-label="ปิดตัวกรอง" className="icon-button -mr-2">
+                  <X className="size-5" />
+                </Dialog.Close>
+              </div>
+              {filters}
+            </Dialog.Popup>
+          </Dialog.Viewport>
+        </Dialog.Portal>
+      </Dialog.Root>
 
       <p className="mb-4 text-muted-foreground text-sm" role="status">
         {filtered.length} บทเรียน
@@ -92,7 +129,7 @@ export default function LibrarySection() {
             {" "}
             · ค้นหา “{query}”{" "}
             <button
-              className="text-brand-ink underline-offset-4 hover:underline"
+              className="text-primary underline-offset-4 hover:underline"
               onClick={() => setQuery("")}
               type="button"
             >
@@ -102,7 +139,7 @@ export default function LibrarySection() {
         )}
       </p>
 
-      <motion.div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" layout>
+      <motion.div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" layout>
         <AnimatePresence initial={false} mode="popLayout">
           {filtered.map((l) => (
             <LessonCard
@@ -161,14 +198,14 @@ function LessonCard({
   const { furigana } = useTrainer();
   return (
     <motion.article
-      animate={{ opacity: 1, scale: 1 }}
-      className="surface group relative flex flex-col overflow-hidden transition-[box-shadow] hover:shadow-[0_0_0_1px_color-mix(in_oklab,var(--brand)_35%,transparent),0_18px_40px_-20px_oklch(0_0_0/0.7)]"
-      exit={{ opacity: 0, scale: 0.96 }}
-      initial={{ opacity: 0, scale: 0.96 }}
+      animate={{ opacity: 1 }}
+      className="surface tint-hover relative flex flex-col overflow-hidden"
+      exit={{ opacity: 0 }}
+      initial={{ opacity: 0 }}
       layout
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="flex items-center justify-between px-5 pt-4">
+      <div className="flex items-center justify-between pt-2 pr-2 pl-5">
         <span className="text-muted-foreground text-xs">
           {l.level} · {categoryNames[l.category]}
         </span>
@@ -176,8 +213,8 @@ function LessonCard({
           aria-label={saved ? "เลิกบันทึกบทเรียน" : "บันทึกบทเรียน"}
           aria-pressed={saved}
           className={cn(
-            "relative z-10 grid size-8 place-items-center rounded-full transition-colors hover:bg-foreground/[0.06]",
-            saved ? "text-brand-ink" : "text-muted-foreground",
+            "icon-button relative z-10",
+            saved && "text-primary",
           )}
           onClick={onSave}
           type="button"
@@ -192,25 +229,25 @@ function LessonCard({
         </button>
       </div>
       <button
-        className="flex flex-1 flex-col px-5 pt-2 pb-4 text-left after:absolute after:inset-0"
+        className="flex flex-1 flex-col px-5 pb-4 text-left after:absolute after:inset-0"
         onClick={onOpen}
         type="button"
       >
         {!furigana && (
-          <span className="font-jp text-brand-ink text-xs" lang="ja">
+          <span className="font-jp text-primary text-xs" lang="ja">
             {l.reading || "会話"}
           </span>
         )}
         <h2
-          className="font-jp font-semibold text-3xl tracking-tight transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5"
+          className="font-jp font-semibold text-2xl leading-relaxed"
           lang="ja"
         >
           <JapaneseWord furigana={furigana} reading={l.reading} text={l.japanese} />
         </h2>
-        <p className="mt-1 text-secondary-foreground text-sm">{l.meaning}</p>
-        <span className="mt-5 flex items-center justify-between border-border border-t pt-3 text-muted-foreground text-xs">
+        <p className="mt-1 pb-4 text-foreground">{l.meaning}</p>
+        <span className="mt-auto flex items-center justify-between border-t pt-3 text-muted-foreground text-xs">
           {completed ? (
-            <span className="inline-flex items-center gap-1.5 text-green-ink">
+            <span className="inline-flex items-center gap-1.5 text-success">
               <CheckCircle2 className="size-3.5" />
               เรียนแล้ว
             </span>
@@ -219,7 +256,7 @@ function LessonCard({
               <Clock className="size-3.5" />3 นาที
             </span>
           )}
-          <span className="inline-flex items-center gap-1 transition-colors group-hover:text-foreground">
+          <span className="inline-flex items-center gap-1">
             เปิดบทเรียน <ArrowUpRight className="size-3.5" />
           </span>
         </span>

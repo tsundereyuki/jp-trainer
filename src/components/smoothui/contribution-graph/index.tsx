@@ -48,11 +48,11 @@ const DAYS = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
 
 // Contribution level colors (similar to GitHub's)
 const CONTRIBUTION_COLORS = [
-  "bg-foreground/[0.06]", // Level 0 - No contributions
-  "bg-brand/25", // Level 1
-  "bg-brand/50", // Level 2
-  "bg-brand/75", // Level 3
-  "bg-brand", // Level 4 - Max
+  "bg-muted", // Level 0 - No contributions
+  "bg-primary/25", // Level 1
+  "bg-primary/50", // Level 2
+  "bg-primary/75", // Level 3
+  "bg-primary", // Level 4 - Max
 ];
 
 const LEVEL_0 = 0;
@@ -348,7 +348,7 @@ export function ContributionGraph({
           animate={
             shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
           }
-          className="pointer-events-none fixed z-50 rounded-lg border bg-primary px-3 py-2 text-foreground text-sm shadow-lg"
+          className="pointer-events-none fixed z-50 rounded-lg border bg-popover px-3 py-2 text-popover-foreground text-sm"
           exit={
             shouldReduceMotion
               ? { opacity: 0, transition: { duration: 0 } }
@@ -366,7 +366,7 @@ export function ContributionGraph({
           <div className="font-semibold">
             {getContributionText(hoveredDay.count)}
           </div>
-          <div className="text-foreground/70">
+          <div className="text-muted-foreground">
             {formatDate(hoveredDay.date)}
           </div>
         </motion.div>
@@ -374,7 +374,7 @@ export function ContributionGraph({
 
       {/* Legend */}
       {showLegend ? (
-        <div className="mt-4 flex items-center justify-between text-foreground/70 text-xs">
+        <div className="mt-4 flex items-center justify-between text-muted-foreground text-xs">
           <span>น้อย</span>
           <div className="flex items-center gap-1">
             {CONTRIBUTION_LEVELS.map((level) => (

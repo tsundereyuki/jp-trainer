@@ -116,14 +116,14 @@ export const toast = Object.assign(add, {
 /* Status icon per kind. The colour is a detail, not the message: the title
    carries the meaning, so the icon is decorative. */
 const KIND_ICON: Record<string, { className: string; icon: LucideIcon }> = {
-  error: { className: "text-destructive-ink", icon: CircleX },
-  info: { className: "text-blue-ink", icon: Info },
+  error: { className: "text-destructive", icon: CircleX },
+  info: { className: "text-primary", icon: Info },
   loading: {
     className: "animate-spin text-muted-foreground motion-reduce:animate-none",
     icon: LoaderCircle,
   },
-  success: { className: "text-green-ink", icon: CircleCheck },
-  warning: { className: "text-amber-ink", icon: TriangleAlert },
+  success: { className: "text-success", icon: CircleCheck },
+  warning: { className: "text-warning", icon: TriangleAlert },
 };
 
 export interface ToastIconProps {
@@ -174,7 +174,7 @@ export const ToastRoot = ({ className, ...props }: ToastRootProps) => {
   return (
     <ToastPrimitive.Root
       className={cn(
-        "overlay-surface pointer-events-auto relative w-full min-w-0 touch-none select-none rounded-lg border bg-popover p-4 text-popover-foreground outline-none [translate:var(--toast-swipe-movement-x,0px)_var(--toast-swipe-movement-y,0px)]",
+        "pointer-events-auto relative w-full min-w-0 touch-none select-none rounded-lg border bg-popover p-4 text-popover-foreground [translate:var(--toast-swipe-movement-x,0px)_var(--toast-swipe-movement-y,0px)]",
         className
       )}
       data-slot="toast"
@@ -220,7 +220,7 @@ export const ToastDescription = ({
 export const ToastAction = ({ className, ...props }: ToastActionProps) => (
   <ToastPrimitive.Action
     className={cn(
-      "focus-ring mt-2 inline-flex h-7 items-center rounded-md border border-input bg-background px-2.5 font-medium text-xs outline-none transition-colors hover:bg-accent focus-visible:border-ring",
+      "mt-2 inline-flex h-9 items-center rounded-full border border-input bg-card px-3 font-medium text-xs transition-colors hover:bg-accent max-md:h-11",
       className
     )}
     data-slot="toast-action"
@@ -236,7 +236,7 @@ export const ToastClose = ({
   <ToastPrimitive.Close
     aria-label="Close notification"
     className={cn(
-      "focus-ring -mt-1 -mr-1 ml-auto inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground",
+      "icon-button -my-2 -mr-2 ml-auto",
       className
     )}
     data-slot="toast-close"

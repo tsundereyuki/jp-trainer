@@ -233,7 +233,7 @@ const DeckCard = ({
               }
             : { opacity: isBuried ? 0 : 1 }
         }
-        className="relative h-full w-full cursor-grab overflow-hidden rounded-[28px] bg-background shadow-[0_1px_2px_rgba(0,0,0,0.06),0_10px_20px_-8px_rgba(0,0,0,0.18),0_28px_56px_-20px_rgba(0,0,0,0.32)] ring-1 ring-foreground/10 active:cursor-grabbing"
+        className="relative h-full w-full cursor-grab overflow-hidden rounded-xl border bg-card active:cursor-grabbing"
         drag={canDrag}
         initial={false}
         dragConstraints={{ bottom: VERTICAL_LIMIT, top: -VERTICAL_LIMIT }}
@@ -262,19 +262,19 @@ const DeckCard = ({
             {/* Colour wash — the card itself tints toward the outcome. */}
             <motion.div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-l from-green/55 via-green/15 to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-l from-success/45 via-success/10 to-transparent"
               style={{ opacity: likeWash }}
             />
             <motion.div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-destructive/55 via-destructive/15 to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-destructive/45 via-destructive/10 to-transparent"
               style={{ opacity: nopeWash }}
             />
 
             {/* Stamps — outlined, rotated, driven by drag distance. */}
             <motion.div
               aria-hidden="true"
-              className="pointer-events-none absolute top-7 left-6 rounded-xl border-[3px] border-green px-3 py-1 font-black text-2xl text-green uppercase leading-none tracking-[0.08em] drop-shadow-sm"
+              className="pointer-events-none absolute top-7 left-6 rounded-md border-2 border-success bg-card px-3 py-1 font-semibold text-success text-xl"
               style={{
                 opacity: likeOpacity,
                 rotate: -20,
@@ -285,7 +285,7 @@ const DeckCard = ({
             </motion.div>
             <motion.div
               aria-hidden="true"
-              className="pointer-events-none absolute top-7 right-6 rounded-xl border-[3px] border-destructive px-3 py-1 font-black text-2xl text-destructive uppercase leading-none tracking-[0.08em] drop-shadow-sm"
+              className="pointer-events-none absolute top-7 right-6 rounded-md border-2 border-destructive bg-card px-3 py-1 font-semibold text-destructive text-xl"
               style={{
                 opacity: nopeOpacity,
                 rotate: 20,
@@ -398,7 +398,7 @@ export default function CardSwipeDeck({
     <div
       aria-label="Swipeable card deck"
       className={cn(
-        "relative h-[480px] w-[340px] max-w-full touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "relative h-[480px] w-[340px] max-w-full touch-pan-y",
         className
       )}
       onKeyDown={handleKeyDown}
@@ -407,7 +407,7 @@ export default function CardSwipeDeck({
       tabIndex={0}
     >
       {visible.length === 0 ? (
-        <div className="flex h-full w-full items-center justify-center rounded-[28px] border border-foreground/10 border-dashed">
+        <div className="flex h-full w-full items-center justify-center rounded-xl border border-dashed">
           <p className="text-center text-muted-foreground text-sm">
             No more cards
           </p>

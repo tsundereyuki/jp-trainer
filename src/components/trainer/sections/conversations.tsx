@@ -24,10 +24,10 @@ export default function ConversationsSection() {
 
       {dialogues.map((l) => (
         <section className="surface mb-4 overflow-hidden" key={l.id}>
-          <div className="flex flex-wrap items-center justify-between gap-4 border-border border-b p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b p-5">
             <div>
               <Chip tone="brand">{level} · บทสนทนา</Chip>
-              <h2 className="mt-3 font-jp font-semibold text-3xl" lang="ja">
+              <h2 className="type-title mt-2 font-jp" lang="ja">
                 {l.japanese}
               </h2>
               <p className="text-muted-foreground">{l.meaning}</p>
@@ -35,15 +35,14 @@ export default function ConversationsSection() {
             <SmoothButton
               color="accent"
               onClick={() => speak(l.lines!.map((x) => x.japanese).join("。"))}
-              shape="pill"
-              variant={speaking ? "soft" : "candy"}
+              variant={speaking ? "soft" : "solid"}
             >
               {speaking ? <Square fill="currentColor" /> : <Play fill="currentColor" />}
               {speaking ? "หยุดเสียง" : "ฟังทั้งบท"}
             </SmoothButton>
           </div>
 
-          <div className="flex flex-col gap-4 p-6">
+          <div className="flex flex-col gap-4 p-5">
             {l.lines?.map((line, i) => {
               const other = i % 2 === 1;
               return (
@@ -59,21 +58,21 @@ export default function ConversationsSection() {
                     className={cn(
                       "grid size-9 shrink-0 place-items-center rounded-full font-semibold text-xs",
                       other
-                        ? "bg-blue/15 text-blue-ink"
-                        : "bg-brand/15 text-brand-ink",
+                        ? "bg-secondary text-secondary-foreground"
+                        : "bg-accent text-accent-foreground",
                     )}
                   >
                     {line.speaker}
                   </span>
                   <div
                     className={cn(
-                      "group relative max-w-[min(32rem,85%)] rounded-2xl px-4 py-3",
+                      "max-w-[min(32rem,85%)] rounded-lg px-4 py-3",
                       other
-                        ? "rounded-br-md bg-foreground/[0.06]"
-                        : "rounded-bl-md bg-brand/10 ring-1 ring-brand/15",
+                        ? "rounded-br-sm bg-muted"
+                        : "rounded-bl-sm bg-accent",
                     )}
                   >
-                    <p className="font-jp text-[17px]" lang="ja">
+                    <p className="font-jp text-base" lang="ja">
                       {line.japanese}
                     </p>
                     <span className="text-muted-foreground text-sm">{line.thai}</span>
@@ -87,7 +86,7 @@ export default function ConversationsSection() {
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-border border-t bg-foreground/[0.02] px-6 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-4">
             <p className="flex items-center gap-2 text-muted-foreground text-sm">
               <Volume2 className="size-4" />
               เสียง TTS ของอุปกรณ์ · ความเร็ว 0.85×

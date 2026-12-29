@@ -33,51 +33,46 @@ export default function LessonDialog({
       open={lesson !== null}
     >
       <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
+        <Dialog.Backdrop className="fixed inset-0 z-50 bg-overlay" />
         <Dialog.Viewport className="fixed inset-0 z-50 grid place-items-center overflow-y-auto p-4">
           <Dialog.Popup
             aria-label="บทเรียนภาษาญี่ปุ่น"
-            className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-foreground/10 bg-card shadow-2xl shadow-black/50 outline-none"
+            className="relative w-full max-w-xl overflow-hidden rounded-2xl border bg-card"
             from="bottom"
           >
-            <div className="flex items-center justify-between px-6 pt-5">
-              <Dialog.Title className="font-medium text-muted-foreground text-xs">
+            <div className="flex items-center justify-between py-3 pr-3 pl-6">
+              <Dialog.Title className="type-caption text-muted-foreground">
                 {l ? `${l.level} · ${categoryNames[l.category]}` : ""}
               </Dialog.Title>
               <Dialog.Close
                 aria-label="ปิดบทเรียน"
-                className="grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
+                className="icon-button"
               >
                 <X className="size-[18px]" />
               </Dialog.Close>
             </div>
       {l && (
         <div className="flex flex-col">
-          <div className="relative overflow-hidden border-border border-b px-6 pt-4 pb-8 text-center sm:px-10">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_50%_0%,color-mix(in_oklab,var(--brand)_18%,transparent),transparent_70%)]"
-            />
+          <div className="border-b px-6 pt-2 pb-6 text-center">
             <div className="relative">
               {l.reading && !furigana && (
-                <p className="font-jp text-brand-ink text-sm" lang="ja">
+                <p className="font-jp text-primary text-sm" lang="ja">
                   {l.reading}
                 </p>
               )}
               <h2
-                className="mt-1 font-jp font-semibold text-5xl leading-tight tracking-tight sm:text-6xl"
+                className="mt-1 font-jp font-semibold text-5xl leading-tight sm:text-6xl"
                 lang="ja"
               >
                 <JapaneseWord furigana={furigana} reading={l.reading} text={l.japanese} />
               </h2>
-              <h3 className="mt-3 font-medium text-lg text-secondary-foreground">
+              <h3 className="mt-3 type-section">
                 {l.meaning}
               </h3>
               <SmoothButton
                 className="mt-4"
                 color="accent"
                 onClick={() => speak(l.japanese.replaceAll("〜", ""))}
-                shape="pill"
                 size="sm"
                 variant="soft"
               >
@@ -87,9 +82,9 @@ export default function LessonDialog({
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 px-6 py-6 sm:px-8">
+          <div className="flex flex-col gap-4 p-6">
             {l.explanation && (
-              <p className="rounded-2xl bg-foreground/[0.04] p-4 text-secondary-foreground text-sm leading-relaxed ring-1 ring-foreground/[0.06]">
+              <p className="inset-block p-4 text-foreground text-sm leading-relaxed">
                 {l.explanation}
               </p>
             )}
@@ -97,10 +92,10 @@ export default function LessonDialog({
               <div className="flex flex-col gap-2">
                 {l.lines.map((line, i) => (
                   <div
-                    className="flex items-start gap-3 rounded-2xl bg-foreground/[0.03] p-3"
+                    className="flex items-start gap-3 inset-block p-3"
                     key={i}
                   >
-                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand/15 font-semibold text-brand-ink text-xs">
+                    <span className="type-caption grid size-8 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
                       {line.speaker}
                     </span>
                     <p className="flex-1 font-jp" lang="ja">
@@ -117,7 +112,7 @@ export default function LessonDialog({
                 ))}
               </div>
             ) : (
-              <div className="relative rounded-2xl bg-foreground/[0.04] p-4 pr-14 ring-1 ring-foreground/[0.06]">
+              <div className="relative inset-block p-4 pr-14">
                 <span className="text-muted-foreground text-xs">
                   ลองใช้ในประโยค
                 </span>
@@ -153,7 +148,7 @@ export default function LessonDialog({
               <SmoothButton
                 color="accent"
                 onClick={() => complete(l)}
-                variant="candy"
+                variant="solid"
               >
                 <Check />
                 เรียนบทนี้แล้ว
@@ -185,7 +180,7 @@ export function ListenButton({
     <button
       aria-label={label}
       className={cn(
-        "grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-brand/10 hover:text-brand-ink",
+        "icon-button",
         className,
       )}
       onClick={onClick}

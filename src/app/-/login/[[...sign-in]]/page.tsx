@@ -20,11 +20,11 @@ export default async function Login({
   if (await accountId()) redirect(target);
   return (
     <main className="relative grid min-h-dvh lg:grid-cols-[1fr_1.05fr]">
-      <section className="relative flex flex-col px-5 py-6 sm:px-10">
-        <div className="flex items-center justify-between gap-4">
+      <section className="flex flex-col p-3">
+        <div className="glass flex h-14 items-center justify-between gap-2 rounded-full px-2 sm:px-3">
           <Brand caption="เรียนญี่ปุ่น ทีละนิด ทุกวัน" label="Kotoba หน้าแรก" />
           <Link
-            className="inline-flex items-center gap-1.5 text-muted-foreground text-sm hover:text-foreground"
+            className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3 font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground max-md:h-11"
             href={target}
           >
             <ArrowLeft className="size-4" />
@@ -32,7 +32,7 @@ export default async function Login({
           </Link>
         </div>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
-          <h1 className="font-semibold text-3xl tracking-tight">ยินดีต้อนรับกลับ</h1>
+          <h1 className="type-title">ยินดีต้อนรับกลับ</h1>
           <p className="mt-1 mb-6 text-muted-foreground">
             เข้าสู่ระบบเพื่อเก็บความก้าวหน้าไว้กับบัญชีของคุณ
           </p>
@@ -45,7 +45,7 @@ export default async function Login({
             />
           ) : (
             <div
-              className="rounded-2xl bg-warning/10 p-4 text-amber-ink text-sm ring-1 ring-warning/25"
+              className="rounded-xl border border-warning/40 bg-card p-4 text-warning"
               role="status"
             >
               ระบบบัญชียังไม่ได้ตั้งค่า Clerk
@@ -53,7 +53,7 @@ export default async function Login({
             </div>
           )}
           <Link
-            className="mt-6 text-center text-brand-ink text-sm hover:underline"
+            className="text-link mt-4 justify-center"
             href={target}
           >
             เรียนต่อโดยไม่เข้าสู่ระบบ
@@ -62,24 +62,22 @@ export default async function Login({
       </section>
       <aside
         aria-labelledby="login-info-title"
-        className="relative m-3 hidden overflow-hidden rounded-[28px] lg:flex"
+        className="glass relative m-3 hidden overflow-hidden rounded-2xl lg:flex"
       >
-        <div className="brand-glow absolute inset-0" />
-        <div aria-hidden="true" className="grid-fade absolute inset-0" />
         <span
           aria-hidden="true"
-          className="-right-8 -bottom-16 pointer-events-none absolute font-jp font-bold text-[260px] text-foreground/[0.04] leading-none"
+          className="-right-8 -bottom-16 pointer-events-none absolute font-jp font-semibold text-[16rem] text-foreground/[0.04] leading-none"
           lang="ja"
         >
           言葉
         </span>
-        <div className="relative flex flex-col justify-center gap-8 p-12 xl:p-16">
+        <div className="relative flex flex-col justify-center gap-6 p-10">
           <div>
-            <span className="font-jp text-brand-ink" lang="ja">
+            <span className="font-jp text-primary" lang="ja">
               ことば · ทีละคำ ทีละวัน
             </span>
             <h2
-              className="mt-3 font-semibold text-4xl leading-tight tracking-tight"
+              className="type-title mt-2"
               id="login-info-title"
             >
               พื้นที่เล็ก ๆ
@@ -110,14 +108,14 @@ export default async function Login({
               },
             ].map((f) => (
               <li
-                className="flex max-w-md gap-4 rounded-2xl bg-background/40 p-4 ring-1 ring-foreground/[0.08] backdrop-blur-sm"
+                className="flex max-w-md gap-4 surface p-4"
                 key={f.title}
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand/15 text-brand-ink">
+                <span className="grid size-10 shrink-0 place-items-center rounded-md bg-accent text-accent-foreground">
                   <f.icon className="size-5" />
                 </span>
                 <div>
-                  <h3 className="font-semibold">{f.title}</h3>
+                  <h3 className="type-card">{f.title}</h3>
                   <p className="text-muted-foreground text-sm">{f.text}</p>
                 </div>
               </li>

@@ -13,15 +13,11 @@ export const metadata = {
 export default async function Register() {
   if (await accountId()) redirect("/-/learn");
   return (
-    <main className="relative flex min-h-dvh flex-col px-5 py-6 sm:px-10">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-[radial-gradient(50%_60%_at_50%_0%,color-mix(in_oklab,var(--brand)_14%,transparent),transparent_70%)]"
-      />
-      <div className="relative flex items-center justify-between gap-4">
+    <main className="flex min-h-dvh flex-col p-3">
+      <div className="mx-auto w-full max-w-7xl glass flex h-14 items-center justify-between gap-2 rounded-full px-2 sm:px-3">
         <Brand caption="เรียนญี่ปุ่น ทีละนิด ทุกวัน" label="Kotoba หน้าแรก" />
         <Link
-          className="inline-flex items-center gap-1.5 text-muted-foreground text-sm hover:text-foreground"
+          className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3 font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground max-md:h-11"
           href="/-/learn"
         >
           <ArrowLeft className="size-4" />
@@ -29,10 +25,10 @@ export default async function Register() {
         </Link>
       </div>
       <section className="relative mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
-        <span className="font-jp text-brand-ink text-sm" lang="ja">
+        <span className="font-jp text-primary text-sm" lang="ja">
           アカウント · บัญชีผู้เรียน
         </span>
-        <h1 className="mt-2 font-semibold text-3xl tracking-tight">สร้างบัญชีผู้เรียน</h1>
+        <h1 className="type-title mt-2">สร้างบัญชีผู้เรียน</h1>
         <p className="mt-1 mb-6 text-muted-foreground">
           บัญชีของคุณเก็บความก้าวหน้าไว้ให้เรียกใช้ข้ามอุปกรณ์และผ่าน API
         </p>
@@ -45,14 +41,14 @@ export default async function Register() {
           />
         ) : (
           <div
-            className="rounded-2xl bg-warning/10 p-4 text-amber-ink text-sm ring-1 ring-warning/25"
+            className="rounded-xl border border-warning/40 bg-card p-4 text-warning"
             role="status"
           >
             ระบบบัญชียังไม่ได้ตั้งค่า Clerk คุณยังเรียนแบบผู้เยี่ยมชมได้
           </div>
         )}
         <Link
-          className="mt-6 text-center text-brand-ink text-sm hover:underline"
+          className="text-link mt-4 justify-center"
           href="/-/learn"
         >
           เรียนต่อโดยไม่สร้างบัญชี

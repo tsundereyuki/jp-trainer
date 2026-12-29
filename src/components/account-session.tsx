@@ -42,11 +42,11 @@ export function AccountControls({ compact = false }: { compact?: boolean }) {
         className={
           compact
             ? "flex items-center"
-            : "flex h-12 items-center gap-3 rounded-xl px-2 text-sm ring-1 ring-foreground/[0.07]"
+            : "flex h-12 items-center gap-3 rounded-lg border bg-card px-3"
         }
       >
         <UserButton />
-        {!compact && <span className="text-secondary-foreground">บัญชีของฉัน</span>}
+        {!compact && <span className="text-foreground">บัญชีของฉัน</span>}
       </div>
     );
   return (
@@ -54,8 +54,8 @@ export function AccountControls({ compact = false }: { compact?: boolean }) {
       href={`/-/login?returnTo=${encodeURIComponent(pathname)}`}
       className={
         compact
-          ? "inline-flex h-9 items-center gap-2 rounded-full bg-foreground px-4 font-medium text-background text-sm transition-[transform,opacity] hover:opacity-90 active:scale-[0.97]"
-          : "flex h-10 items-center gap-3 rounded-xl px-3 font-medium text-sm ring-1 ring-foreground/10 transition-colors hover:bg-foreground/[0.05]"
+          ? "inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full bg-secondary px-4 font-medium text-secondary-foreground transition-colors duration-150 hover:bg-accent hover:text-accent-foreground max-md:h-11"
+          : "flex h-10 items-center gap-3 rounded-full border bg-card px-4 font-medium transition-colors duration-150 hover:bg-accent max-md:h-11"
       }
     >
       <LogIn className="size-4" />

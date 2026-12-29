@@ -84,7 +84,7 @@ export function QuizCard({
   });
 
   return (
-    <Panel className="mx-auto w-full max-w-2xl p-6 sm:p-8">
+    <Panel className="mx-auto w-full max-w-2xl">
       <div className="flex items-center justify-between text-muted-foreground text-sm">
         <span>{instruction}</span>
         <span className="tabular-nums">
@@ -107,20 +107,20 @@ export function QuizCard({
           key={questionKey}
           transition={{ duration: 0.3, ease }}
         >
-          <div className="mt-10 text-center">
+          <div className="mt-8 text-center">
             <h2
               className={cn(
-                "font-semibold tracking-tight",
-                promptLang === "ja" ? "font-jp text-5xl sm:text-6xl" : "text-3xl sm:text-4xl",
+                "font-semibold",
+                promptLang === "ja" ? "font-jp text-5xl sm:text-6xl" : "text-2xl leading-relaxed sm:text-3xl",
               )}
               lang={promptLang}
             >
               {prompt}
             </h2>
-            {hint && <div className="mt-2 font-jp text-brand-ink">{hint}</div>}
+            {hint && <div className="mt-2 font-jp text-primary">{hint}</div>}
           </div>
 
-          <div className="mt-10 grid gap-2.5 sm:grid-cols-2">
+          <div className="mt-8 grid gap-2.5 sm:grid-cols-2">
             {options.map((o, i) => {
               const state =
                 picked === null
@@ -140,12 +140,12 @@ export function QuizCard({
                         : { opacity: 1, y: 0 }
                   }
                   className={cn(
-                    "flex min-h-14 items-center gap-3 rounded-xl px-4 py-3 text-left ring-1 transition-[background-color,color,opacity,box-shadow] duration-200",
+                    "flex min-h-14 items-center gap-3 rounded-md border bg-card px-4 py-3 text-left transition-colors duration-150",
                     state === "idle" &&
-                      "bg-foreground/[0.03] ring-foreground/10 hover:bg-foreground/[0.06] hover:ring-foreground/20",
-                    state === "correct" && "bg-green/12 text-green-ink ring-green/40",
-                    state === "wrong" && "bg-destructive/12 text-destructive-ink ring-destructive/40",
-                    state === "dim" && "opacity-45 ring-foreground/[0.06]",
+                      "tint-hover",
+                    state === "correct" && "bg-success/12 text-success border-success",
+                    state === "wrong" && "border-destructive bg-destructive/12 text-destructive",
+                    state === "dim" && "opacity-40",
                   )}
                   disabled={picked !== null}
                   initial={reduce ? false : { opacity: 0, y: 10 }}
@@ -157,13 +157,12 @@ export function QuizCard({
                       : { duration: 0.35 }
                   }
                   type="button"
-                  whileTap={picked === null ? { scale: 0.98 } : undefined}
                 >
                   <span
                     className={cn(
-                      "grid size-7 shrink-0 place-items-center rounded-lg font-medium text-xs",
+                      "grid size-7 shrink-0 place-items-center type-caption rounded-sm",
                       state === "idle"
-                        ? "bg-foreground/[0.07] text-muted-foreground"
+                        ? "bg-muted text-muted-foreground"
                         : "bg-current/10",
                     )}
                   >
@@ -188,7 +187,7 @@ export function QuizCard({
             initial={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease }}
           >
-            <div className="mt-6 flex flex-col gap-4 rounded-2xl bg-foreground/[0.04] p-5 ring-1 ring-foreground/10 sm:flex-row sm:items-end sm:justify-between">
+            <div className="mt-6 flex flex-col gap-4 inset-block p-5 sm:flex-row sm:items-end sm:justify-between">
               <div className="min-w-0">{feedback}</div>
               <SmoothButton autoFocus color="accent" onClick={onNext} variant="solid">
                 {isLast ? "ดูผลการฝึก" : "ข้อถัดไป"} <ArrowRight />
@@ -221,13 +220,13 @@ export function QuizResult({
       initial={{ opacity: 0, scale: 0.96 }}
       transition={{ type: "spring", stiffness: 260, damping: 24 }}
     >
-      <Panel className="brand-glow mx-auto flex max-w-xl flex-col items-center py-12 text-center">
+      <Panel className="mx-auto flex max-w-xl flex-col items-center py-12 text-center">
         <span className="font-jp text-muted-foreground text-xs" lang="ja">
           結果 / ผลการฝึก
         </span>
-        <h2 className="mt-2 font-semibold text-2xl">{title}</h2>
+        <h2 className="mt-2 type-title">{title}</h2>
         <div className="mt-6 flex items-baseline gap-2">
-          <Count className="font-semibold text-7xl tracking-tight" value={score} />
+          <Count className="font-semibold text-6xl" value={score} />
           <span className="text-2xl text-muted-foreground">/ {total}</span>
         </div>
         <p className="mt-3 text-muted-foreground">
@@ -237,8 +236,7 @@ export function QuizResult({
           className="mt-6"
           color="accent"
           onClick={onRestart}
-          shape="pill"
-          variant="candy"
+          variant="solid"
         >
           ฝึกอีกครั้ง <RotateCcw />
         </SmoothButton>
